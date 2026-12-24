@@ -62,3 +62,21 @@ footer{padding:16px max(5vw,16px);border-top:1px solid var(--line);font-size:15p
 @media(max-width:640px){.steps{grid-template-columns:1fr 1fr}.three{grid-template-columns:minmax(0,1fr)}.cmp div{grid-template-columns:110px minmax(0,1fr) 62px;font-size:15px}}
 @media(max-width:640px){.pick.duo{grid-template-columns:minmax(0,1fr)}}
 .tint+.tint{border-top:2px solid var(--line)}
+.mh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px;align-items:end;padding-bottom:0}.mh>div{align-self:center;padding-bottom:clamp(26px,4vw,56px)}.scene{display:block;width:100%;height:auto}
+.pic{border-radius:12px;overflow:hidden;margin-bottom:18px;padding-top:14px}
+@media(max-width:640px){.mh{grid-template-columns:minmax(0,1fr);gap:18px}.mh>div{padding-bottom:0}}
+@media(prefers-reduced-motion:no-preference){
+.float,.pulse,.pop,.talk,.shake,.flag,.blink,.nod{transform-box:fill-box;transform-origin:center}
+.float{animation:float 4s ease-in-out infinite alternate}.pulse{animation:pulse 2.6s ease-in-out infinite alternate}.pop{animation:pop 4s ease-in-out infinite}.talk{animation:talk 6s ease-in-out infinite}
+.shake{animation:shake 3.6s ease-in-out infinite}.flag{transform-origin:left center;animation:flag 1.8s ease-in-out infinite alternate}.blink{animation:blink 4.6s infinite}.nod{transform-origin:50% 90%;animation:nod 5s ease-in-out infinite alternate}
+.wave{animation:wave 1.6s ease-in-out infinite alternate}.reach{animation:reach 2.8s ease-in-out infinite alternate}.five{animation:five 2.4s ease-in-out infinite}.five.b{animation-name:fiveb;animation-delay:0s}
+.scan{animation:scan 5s ease-in-out infinite alternate}.drop{animation:drop 4.5s ease-in-out infinite}.hit{transform-origin:150px 124px;animation:hit 4s ease-out infinite}
+.hello{transform-origin:590px 380px;animation:wave 1.4s ease-in-out infinite alternate}.point{transform-origin:250px 196px;animation:point 3s ease-in-out infinite alternate}.headtilt{transform-origin:214px 162px;animation:nod 4.5s ease-in-out infinite alternate}.flow{animation:flow 6s linear infinite}
+.b{animation-delay:-1.3s}.c{animation-delay:-2.6s}.talk.b{animation-delay:-4s}.talk.c{animation-delay:-2s}.flow.b{animation-delay:-4.5s}.flow.c{animation-delay:-3s}.flow.d{animation-delay:-1.5s}
+}
+@keyframes float{to{transform:translateY(-8px) rotate(3deg)}}@keyframes pulse{from{transform:scale(.92)}to{transform:scale(1.1)}}@keyframes pop{0%,60%,100%{transform:scale(1)}72%{transform:scale(1.16) rotate(-5deg)}84%{transform:scale(.96)}}
+@keyframes talk{0%,34%,100%{transform:scale(.88)}8%,26%{transform:scale(1.12)}}@keyframes shake{0%,55%,100%{transform:none}62%,74%,86%{transform:rotate(-5deg)}68%,80%{transform:rotate(5deg)}}@keyframes flag{to{transform:skewY(7deg) scaleX(.94)}}
+@keyframes blink{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}@keyframes nod{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}@keyframes wave{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}@keyframes reach{from{transform:rotate(-2deg)}to{transform:rotate(5deg)}}
+@keyframes five{0%,40%,100%{transform:rotate(-10deg)}55%,75%{transform:rotate(4deg)}}@keyframes fiveb{0%,40%,100%{transform:rotate(10deg)}55%,75%{transform:rotate(-4deg)}}@keyframes scan{from{transform:translate(-8px,8px)}to{transform:translate(8px,-6px)}}
+@keyframes drop{0%,20%{transform:translateY(38px) rotate(-3deg)}45%,90%{transform:none}100%{transform:translateY(38px) rotate(-3deg)}}@keyframes hit{0%,8%{transform:translate(120px,-62px)}16%{transform:none}20%{transform:rotate(-4deg)}24%{transform:rotate(3deg)}28%,96%{transform:none}100%{transform:translate(120px,-62px)}}
+@keyframes point{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}@keyframes flow{0%,30%,100%{opacity:.35}8%,20%{opacity:1}}
