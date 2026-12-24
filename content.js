@@ -4,27 +4,27 @@ const MODULES = [
  sheet:['Relevance first','Little and often','Recall beats re-reading'],
  body:[
  ['Adults arrive with experience and a question','People at work ask “what will this let me do?” within the first few minutes. Malcolm Knowles described adult learners as self-directed, rich in experience, ready to learn what their role demands, and focused on solving problems. In practice: open with a problem they recognise, ask what they already do, and let them choose how to apply the skill.'],
- ['Working memory is small','People can hold only a few new things in mind at once. Teach one idea, let them use it, then add the next. Reading a dense slide aloud makes this worse, because listeners read and listen at the same time and do neither well.'],
- ['Memory grows when it is used','Pulling an answer from memory strengthens it more than hearing it again. Spacing practice over days beats one long block. Replace “any questions?” with a short recall task, and bring back morning content in the afternoon.'],
- ['Practice needs reflection','Kolb’s cycle is a useful planning check: have an experience, look back on it, draw out a principle, try it again. Sessions often stop after the first step. Leave time for the other three.'],
+ ['Working memory is small','People can hold only a few new things in mind at once. Teach one idea, let them use it, then add the next. Reading a dense slide aloud makes this worse, because people try to read and listen at the same time and do neither well.'],
+ ['Memory grows when it is used','Pulling an answer from memory strengthens it more than hearing it again. Spacing practice over days beats one long block. Replace “any questions?” with a short recall task, and start each day by recalling the day before.'],
+ ['Practice needs reflection','Kolb’s cycle is a useful planning check: have an experience, look back on it, draw out a principle, and try it again. Sessions often stop after the first step. Leave time for the other three.'],
  ['Drop learning styles','Matching delivery to “visual”, “auditory” or “kinaesthetic” learners is popular, but research reviews have not found good evidence that it improves results. Choose the format that fits the content, and combine words with pictures for everyone.']],
- task:'Think of the best training you ever attended. What did you do in it, and which of these ideas explains why it worked?',
+ task:'Think of the best training you ever attended. What did you do in it, and which of these ideas explain why it worked?',
  quiz:[
  ['You have 60 minutes to teach a new form. What is the best opening?',['A history of how the form was designed','A real case where a wrong entry caused a problem they recognise','A list of every field on the form'],1,'A recognisable problem gives adults the reason to learn before the detail arrives.'],
- ['Which action does most to help people remember tomorrow?',['Showing the summary slide twice','Handing out the full slide deck','Asking them to write the three steps from memory'],2,'Recall practice strengthens memory more than seeing the material again.'],
+ ['Which action does the most to help people remember tomorrow?',['Showing the summary slide twice','Handing out the full slide deck','Asking them to write the three steps from memory'],2,'Recall practice strengthens memory more than seeing the material again.'],
  ['A colleague wants to split the group by learning style. What do you suggest?',['Pick the format that suits the content, and use it with everyone','Test each person’s style first','Offer three versions of the session'],0,'Matching to styles is not well supported. Content should decide the format.']]},
 {id:'needs',title:'Find the real need',min:12,out:'Decide whether training is the right answer, and describe who it is for.',
  sheet:['What should people do?','What do they do now?','Why the gap?'],
  body:[
  ['Start with performance','Ask the sponsor what people should be doing differently, and how anyone would notice. “They need communication training” is a request. “Shift leads should hand over open faults in writing” is a need.'],
- ['Check the cause before you design','A useful test: could they do it if they really had to? If yes, the gap probably comes from unclear expectations, missing tools, time pressure or no consequence. Training will not fix those. If no, they lack knowledge or skill, and training can help.'],
- ['Use more than one source','Combine at least two: talk to the sponsor, watch the work, interview a strong performer and a struggling one, read error logs or customer complaints. Watching for an hour often reveals more than a survey.'],
+ ['Check the cause before you design','A useful test: could they do it if they really had to? If yes, the gap probably comes from unclear expectations, missing tools, time pressure or a lack of consequences. Training will not fix those. If no, they lack knowledge or skill, and training can help.'],
+ ['Use more than one source','Combine at least two: talk to the sponsor, watch the work, interview a strong performer and a struggling one, or read error logs or customer complaints. Watching for an hour often reveals more than a survey.'],
  ['Write a short audience profile','Note how many people, their roles, what they already know, their language and access needs, how they feel about attending, and what happens to them the day after. Ask about access needs privately and early.'],
- ['Agree what the manager will do','New skills fade when nobody at work expects them. Agree before the session what managers will ask for, notice and support afterwards.']],
+ ['Agree on what the manager will do','New skills fade when nobody at work expects them. Before the session, agree on what managers will ask for, notice and support afterwards.']],
  task:'Write one training request you have received. Rewrite it as: “After this, [who] will [do what], and we will see it in [evidence].”',
  quiz:[
  ['Staff know the safety check but skip it when it is busy. What is the likely gap?',['Workload or expectations, so look there before training','Knowledge, so run a refresher','Attitude, so run a motivational talk'],0,'They can already do it. More instruction will not create time or change expectations.'],
- ['Which statement describes a real need?',['The team needs Excel training','Everyone should understand Excel better','Coordinators should produce the monthly report without rework'],2,'It names who, what they do and a result you can observe.'],
+ ['Which statement describes a real need?',['The team needs Excel training','Everyone should understand Excel better','Coordinators should produce the monthly report without rework'],2,'It names who they are, what they do and a result you can observe.'],
  ['What is the strongest evidence for a needs analysis?',['A detailed conversation with the sponsor','Observation combined with interviews and error records','A survey of preferred topics'],1,'Several sources show both what happens and why. Preferences are not needs.']]},
 {id:'outcomes',title:'Write clear outcomes',min:10,out:'Write outcomes that state an observable action, the conditions and the standard.',
  sheet:['A verb you can see','Under what conditions','To what standard'],
@@ -33,7 +33,7 @@ const MODULES = [
  ['Use verbs you can watch','“Understand”, “know” and “be aware of” cannot be observed. Use verbs such as list, explain, sort, complete, diagnose, demonstrate or justify.'],
  ['Add conditions and a standard','“Using the checklist (condition), complete a handover (action) with no missing fields in five minutes (standard).” You now know exactly what to practise and how to check it.'],
  ['Match the level to the job','Bloom’s revised taxonomy runs from remember and understand, through apply and analyse, to evaluate and create. If the job is to handle complaints, an outcome that only asks people to list the steps is too low.'],
- ['Keep them few','One to three outcomes is realistic for a half-day. Each needs time for input, practice and feedback, so more outcomes usually means less learning.']],
+ ['Keep them few','One to three outcomes is realistic for a half-day. Each needs time for input, practice and feedback, so more outcomes usually mean less learning.']],
  task:'Write one outcome for a session you plan to run. Include the action, the conditions and the standard.',
  quiz:[
  ['Which outcome can you observe?',['Understand the refund policy','Decide whether five sample cases qualify for a refund','Appreciate the importance of refunds'],1,'You can watch someone decide, and you can check the answers.'],
@@ -42,24 +42,24 @@ const MODULES = [
 {id:'design',title:'Design the session',min:15,out:'Build a timed plan where participants practise for at least half the session.',
  sheet:['Hook','Input','Practise','Check'],
  body:[
- ['Work backwards','Start with the outcome, then decide how you will check it, then the practice that prepares people for the check, and only then the input they need. Designing from slides forward is how sessions become lectures.'],
+ ['Work backwards','Start with the outcome, then decide how you will check it, then the practice that prepares people for the check, and only then the input they need. Starting with the slides is how sessions become lectures.'],
  ['Use a simple rhythm','For each outcome: hook (why it matters), input (the minimum they need), practise (they do it, you watch), check (evidence that they can). Then repeat for the next outcome.'],
  ['Keep input short','Aim for 10 to 15 minutes of input before people do something. This is a planning guide, not a law of attention, but it stops talk from crowding out practice.'],
- ['Time the invisible parts','Forming groups, giving instructions and debriefing all take minutes. Allow roughly as much time to debrief as the activity deserves, and never cut the debrief to catch up.'],
+ ['Time the invisible parts','Forming groups, giving instructions and debriefing all take minutes. Plan enough time for the debrief, and never cut it to catch up.'],
  ['Plan for running late','Mark each block as must, should or could. Decide now what goes if you lose 15 minutes, and prepare one extra activity in case you finish early. Give a break at least every 90 minutes, and more often online.']],
  task:'List the blocks of your next session. Mark each one must, should or could.',
  quiz:[
  ['What should you design straight after the outcome?',['The slides','The icebreaker','The check that shows people can do it'],2,'The check defines what practice has to prepare people for.'],
  ['You are 20 minutes behind. What do you protect?',['The practice and its debrief','The remaining slides','The full introduction round'],0,'Practice and debrief are where learning happens. Input can move to a handout.'],
- ['Which plan suits a 60-minute skills session?',['45 minutes of input, 15 minutes of questions','10 minutes hook and input, 35 practice with feedback, 15 check and close','Two 30-minute talks'],1,'More than half the time is practice, and there is still a check.']]},
+ ['Which plan suits a 60-minute skills session?',['45 minutes of input, 15 minutes of questions','10 minutes of hook and input, 35 of practice with feedback, 15 to check and close','Two 30-minute talks'],1,'More than half the time is practice, and there is still a check.']]},
 {id:'materials',title:'Prepare materials and room',min:10,out:'Prepare slides, handouts and a room that support the activity you planned.',
  sheet:['One idea per slide','Handout ≠ slides','Room follows activity'],
  body:[
- ['Slides support, they do not speak','One idea per slide, few words, large type. If a slide makes sense without you, it is a handout. If you would read it aloud, cut it.'],
+ ['Slides support you; they do not speak for you','Use one idea per slide, few words and large type. If a slide makes sense without you, it is a handout. If you would read it aloud, cut it.'],
  ['Make a job aid','A one-page checklist or worked example that people use at their desk is often worth more than a full manual. Practise with it in the session so that it gets used later.'],
  ['Set the room for the task','Small tables suit group work. A U-shape suits discussion and demonstration. Rows suit short talks only. Make sure you can reach every table to watch people practise.'],
  ['Make it accessible','Use strong contrast and at least 24-point text on slides. Do not rely on colour alone. Say aloud what is on screen, caption videos, share materials in advance and offer alternatives to activities that need standing or handwriting.'],
- ['Online needs a second pair of hands','Ask someone to run chat, breakout rooms and technical problems. Plan an interaction every few minutes, post instructions in writing before opening breakouts, and send a backup dial-in.'],
+ ['Online sessions need a second pair of hands','Ask someone to run chat, breakout rooms and technical problems. Plan an interaction every few minutes, post instructions in writing before opening breakouts, and send a backup dial-in number.'],
  ['Rehearse out loud','Run the opening, every set of instructions and any demonstration aloud and on the real equipment. These are the parts most likely to fail.']],
  task:'Which single slide in your last presentation should have been a handout? What would the one-page job aid contain?',
  quiz:[
@@ -69,12 +69,12 @@ const MODULES = [
 {id:'facilitate',title:'Facilitate, don’t lecture',min:15,out:'Lead an activity from instructions to debrief, using questions that make people think.',
  sheet:['Ask, then wait','Watch the work','What? So what? Now what?'],
  body:[
- ['Give instructions once, clearly','Say what they will produce, how long they have, who they work with, and then “start”. Show it in writing. Ask one person to repeat the task back. Hand out materials after the instructions, because people stop listening once they have something to read.'],
- ['Ask open questions and wait','“What would you do first, and why?” gets more than “does that make sense?”. After asking, wait at least three to five seconds. It feels long to you and normal to them.'],
- ['Spread participation','Use think, pair, share: a minute alone, two minutes with a neighbour, then the room. People who will not speak to twenty will speak to one, and they arrive with an answer.'],
+ ['Give instructions once, clearly','Say what they will produce, how long they have and who they will work with. Then say “start”. Show it in writing. Ask one person to repeat the task back. Hand out materials after the instructions, because people stop listening once they have something to read.'],
+ ['Ask open questions and wait','“What would you do first, and why?” gets more than “does that make sense?”. After asking, wait three to five seconds. It feels long to you and normal to them.'],
+ ['Spread participation','Use “think, pair, share”: a minute alone, two minutes with a neighbour, then the whole room. People who will not speak to twenty will speak to one, and they arrive with an answer.'],
  ['Return questions to the group','When asked something, try “what have others found?” before answering. If you do not know, say so, write it down, and say when you will reply.'],
  ['Debrief in three steps','What happened? So what does that tell us? Now what will you do differently? Hold back your own view until they have offered theirs.'],
- ['Demonstrate, then hand over','Show the whole task at normal speed, show it again in steps with reasons, have them talk you through it, then have them do it while you watch.']],
+ ['Demonstrate, then hand over','Show the whole task at normal speed, then again in steps with reasons. Next, have them talk you through it. Finally, have them do it while you watch.']],
  task:'Write three open questions you could ask during your next session, and where in the plan each belongs.',
  quiz:[
  ['You ask a question and the room is silent for two seconds. What now?',['Answer it yourself','Keep waiting, then offer a minute in pairs','Move on to the next slide'],1,'People need time to think. Pairs give quieter participants a way in.'],
@@ -83,7 +83,7 @@ const MODULES = [
 {id:'moments',title:'Handle difficult moments',min:10,out:'Respond to common challenges calmly while protecting the group’s learning.',
  sheet:['Assume good intent','Lightest touch first','Talk privately'],
  body:[
- ['Prevent most of it early','Agree how you will work together in the first ten minutes: phones, breaks, confidentiality and how to disagree. Ask for expectations and say honestly which ones you will not meet.'],
+ ['Prevent most of it early','In the first ten minutes, agree on how you will work together: phones, breaks, confidentiality and how to disagree. Ask what people expect, and say honestly which ones you will not meet.'],
  ['Look for the reason','Challenging behaviour usually has a cause: they were sent without explanation, they know this already, they are tired, or the content conflicts with their experience. Being curious lowers the temperature.'],
  ['Start with the lightest touch','Move closer, make eye contact, change the activity or redirect a question before you say anything to a person. If that fails, speak to them privately at a break. Address it in front of the group only when it harms others.'],
  ['Useful phrases','Dominant voice: “Thanks, that helps. Let’s hear from someone who hasn’t spoken yet.” Challenger: “You see it differently. What have you run into?” Tangent: “That matters. I’ll put it on the parking board and return to it at 3.” Then do return to it.'],
@@ -92,13 +92,13 @@ const MODULES = [
  ['Know the limits','If someone is distressed, or behaviour is discriminatory or threatening, pause the session and follow your organisation’s procedure. That comes before the timetable.']],
  task:'Which situation worries you most? Write the exact words you would use in the first ten seconds.',
  quiz:[
- ['One participant answers every question. What is the best first move?',['Ask them to stop, in front of the group','Ignore them','Thank them, then ask for a voice you have not heard'],2,'It is respectful and opens space. A private word at the break is the next step.'],
- ['Someone says, “This will never work here.” What do you reply?',['“What have you seen that makes you say that?”','“Management has decided.”','“Let’s stay positive.”'],0,'It treats the objection as information, and often surfaces a real barrier to plan for.'],
+ ['One participant answers every question. What is the best first move?',['Ask them to stop, in front of the group','Ignore them','Thank them, then ask for a voice you have not heard'],2,'It is respectful and makes space for others. A private word at the break is the next step.'],
+ ['Someone says, “This will never work here.” What do you reply?',['“What have you seen that makes you say that?”','“Management has decided.”','“Let’s stay positive.”'],0,'It treats the objection as information, and often reveals a real barrier you can plan for.'],
  ['The room goes flat at 14:00. What do you do?',['Speak louder','Move to an active task now and finish the input later','Skip the next break to end early'],1,'Doing something restores energy faster than more listening.']]},
 {id:'evaluate',title:'Give feedback and evaluate',min:15,out:'Give specific feedback, and gather evidence that training changed what people do.',
  sheet:['Describe what you saw','Check at the end','Check at work'],
  body:[
- ['Feedback that people can use','Situation, behaviour, impact: “During the demo (situation) you explained why before each step (behaviour), so the group could predict the next one (impact).” Use it for praise as well as correction. Then ask what they would try next.'],
+ ['Feedback that people can use','Situation, behaviour, impact: “During the demo (situation), you explained why before each step (behaviour), so the group could predict the next one (impact).” Use it for praise as well as correction. Then ask what they would try next.'],
  ['Let them speak first','Ask the person how it went before you comment. Give one thing to keep and one thing to change. More than that rarely gets used.'],
  ['Check learning before they leave','Watch them perform the outcome, or use a short quiz or case. “Any questions?” and smiling faces are not evidence.'],
  ['Evaluate at four levels','Kirkpatrick’s model asks: did they find it relevant (reaction), can they do it (learning), do they do it at work (behaviour), and did it make the intended difference (results)? Decide the results first and work backwards.'],
@@ -106,7 +106,7 @@ const MODULES = [
  ['Improve your own session','Within a day, note what ran over, what confused people and one thing to change. Ask a fellow trainer to observe you with a rubric. The teach-back page here is built for that.']],
  task:'For your next session, write how you will check each of the four levels, and when.',
  quiz:[
- ['Which feedback is most useful?',['“Great job, very confident.”','“You need more presence.”','“When you paused after the question, two quiet people answered.”'],2,'It names the situation, the behaviour and its effect, so it can be repeated.'],
+ ['Which feedback is most useful?',['“Great job! Very confident.”','“You need more presence.”','“When you paused after the question, two quiet people answered.”'],2,'It names the situation, the behaviour and its effect, so it can be repeated.'],
  ['High satisfaction scores show that…',['people liked the session, and little more','people can use the skill','the business result will improve'],0,'Reaction is the first level only. Look for learning and behaviour separately.'],
  ['When do you check behaviour at work?',['As people leave the room','A few weeks later, with participants and managers','A year later'],1,'People need time and chances to apply it, but it should be soon enough to help them.']]}
 ];
@@ -115,8 +115,8 @@ const RUBRIC = [
  ['opening','Opening','No purpose given','Purpose stated','Purpose linked to their work','Group wants to begin; outcome is clear'],
  ['clarity','Clear explanation','Hard to follow','Mostly clear, some jargon','Clear steps with an example','Simple, well chosen, checked as they go'],
  ['involve','Participation','Talk only','A few people respond','Most people do something','Everyone practises with a purpose'],
- ['questions','Questions','None, or answers own','Mainly yes or no questions','Open questions with a pause','Questions deepen thinking across the room'],
- ['instructions','Instructions','People ask what to do','Repeated several times','Clear task, time and output','Clear, written and checked before starting'],
+ ['questions','Questions','None, or answers their own','Mainly yes-or-no questions','Open questions with a pause','Questions deepen thinking across the room'],
+ ['instructions','Instructions','People ask what to do','Instructions repeated several times','Clear task, time and output','Clear, written and checked before starting'],
  ['presence','Voice and presence','Reads notes, faces screen','Some eye contact','Audible, steady, faces the group','Relaxed and responsive to the room'],
  ['time','Time','Well over or unfinished','Rushed at the end','On time','On time and adjusts smoothly'],
  ['check','Checking learning','No check','Asks “any questions?”','Checks some people','Everyone shows they can do it']
@@ -125,21 +125,21 @@ const RUBRIC = [
 // kind: open, input, practise, check, break, close
 const ACTIVITIES = [
  {id:'expect',t:'Hopes and concerns',kind:'open',min:10,size:'6–25',online:1,use:'Learn what the group needs and settle nerves.',steps:['Each person writes one hope and one concern on separate notes.','Post and group similar notes together.','Say which you will meet, and which you will not.','Return to the notes at the close.']},
- {id:'line',t:'Line up',kind:'open',min:10,size:'8–30',online:0,use:'See the spread of experience quickly.',steps:['Name two ends of the room, such as “new to this” and “do it daily”.','People stand where they fit. Offer a seated show of hands as an option.','Ask three people along the line why they chose that spot.','Use the spread to form mixed groups.']},
+ {id:'line',t:'Line up',kind:'open',min:10,size:'8–30',online:0,use:'See the spread of experience quickly.',steps:['Label the two ends of the room, such as “new to this” and “do it daily”.','People stand where they fit. Offer a seated show of hands as an option.','Ask three people along the line why they chose that spot.','Use the spread to form mixed groups.']},
  {id:'case',t:'What went wrong?',kind:'open',min:10,size:'Any',online:1,use:'Open with a problem instead of an agenda.',steps:['Tell a short real story that ends badly. Remove names.','Pairs decide where it first went wrong.','Collect answers without correcting them.','Link the answers to today’s outcome.']},
  {id:'demo',t:'Show, tell, swap',kind:'input',min:15,size:'Up to 12',online:1,use:'Teach a physical or software skill.',steps:['Show the whole task at normal speed.','Repeat it in steps, giving the reason for each.','The group talks you through it.','Hand over to practice straight away.']},
  {id:'story',t:'Worked example',kind:'input',min:10,size:'Any',online:1,use:'Give beginners a model before they try alone.',steps:['Show a finished example.','Reveal how each part was decided.','Show a second example with one step missing.','Pairs complete the missing step.']},
- {id:'tps',t:'Think, pair, share',kind:'practise',min:8,size:'Any',online:1,use:'Get every person thinking, not only the confident ones.',steps:['Ask one open question and give a minute alone, in silence.','Two to three minutes in pairs.','Ask some pairs for their partner’s idea.','Draw out one principle.']},
+ {id:'tps',t:'Think, pair, share',kind:'practise',min:8,size:'Any',online:1,use:'Get everyone thinking, not only the confident people.',steps:['Ask one open question and give a minute alone, in silence.','Two to three minutes in pairs.','Ask some pairs for their partner’s idea.','Draw out one principle.']},
  {id:'jigsaw',t:'Jigsaw',kind:'practise',min:30,size:'9–30',online:1,use:'Cover several topics through the participants.',steps:['Give each group one topic to master.','Re-form so that each new group has one expert per topic.','Experts teach their topic for three minutes.','Finish with a question that needs all the topics.']},
  {id:'role',t:'Practice in threes',kind:'practise',min:30,size:'6–24',online:1,use:'Rehearse conversations with feedback.',steps:['Roles: one practises, one plays the other person, one observes.','Five minutes to practise, three for feedback. Observer speaks last.','Rotate until everyone has practised.','Debrief: what worked, and what will you say at work?']},
  {id:'gallery',t:'Gallery walk',kind:'practise',min:20,size:'10–40',online:1,use:'Build on ideas and get people moving.',steps:['Put a question on each of four sheets around the room.','Groups spend three minutes at each, adding rather than repeating.','Return to the first sheet and choose the strongest idea.','Each group reports one idea only.']},
- {id:'fishbowl',t:'Fishbowl',kind:'practise',min:25,size:'10–25',online:1,use:'Explore a sensitive or complex topic.',steps:['Four people discuss in the middle, the rest listen.','Leave one empty chair for anyone to join.','Listeners note one point that shifted their view.','Swap groups or debrief together.']},
- {id:'sort',t:'Card sort',kind:'check',min:10,size:'Any',online:1,use:'Check understanding of steps or categories.',steps:['Give pairs a shuffled set of steps or cases.','They sort them and agree the reasons.','Compare with another pair.','Discuss only the cards people disagreed on.']},
+ {id:'fishbowl',t:'Fishbowl',kind:'practise',min:25,size:'10–25',online:1,use:'Explore a sensitive or complex topic.',steps:['Four people discuss in the middle while the rest listen.','Leave one empty chair for anyone to join.','Listeners note one point that shifted their view.','Swap groups or debrief together.']},
+ {id:'sort',t:'Card sort',kind:'check',min:10,size:'Any',online:1,use:'Check understanding of steps or categories.',steps:['Give pairs a shuffled set of steps or cases.','They sort them and agree on the reasons.','Compare with another pair.','Discuss only the cards people disagreed on.']},
  {id:'recall',t:'Blank page recall',kind:'check',min:5,size:'Any',online:1,use:'Strengthen memory and show the gaps.',steps:['Close all notes.','Write everything you remember for two minutes.','Compare with a neighbour and add what is missing.','Ask what nobody remembered, and reteach that.']},
- {id:'teach',t:'Mini teach-back',kind:'check',min:30,size:'4–12',online:1,use:'Trainers in training show the whole skill.',steps:['Each person teaches one point for five minutes.','They reflect first: one thing to keep, one to change.','Peers give one observation each.','Score it with the teach-back rubric.']},
- {id:'stretch',t:'Move and match',kind:'break',min:5,size:'Any',online:1,use:'Restore energy after lunch.',steps:['Call out statements about the morning’s content.','People move, stand or raise a hand for true or false.','Ask one person on each side for the reason.','Go straight into the next task.']},
- {id:'exit',t:'Exit ticket',kind:'close',min:5,size:'Any',online:1,use:'Get honest evidence on the way out.',steps:['Ask for one thing learned, one still unclear, one thing to use.','People answer in writing before leaving.','Read them the same day.','Send a short reply about what was unclear.']},
- {id:'action',t:'One action, one date',kind:'close',min:10,size:'Any',online:1,use:'Turn intentions into follow-up.',steps:['Each person writes one action with a date.','Pairs test it: is it specific, and what could get in the way?','Agree who will ask about it, and when.','Send it to their manager if everyone agreed to that.']}
+ {id:'teach',t:'Mini teach-back',kind:'check',min:30,size:'4–12',online:1,use:'New trainers show the whole skill.',steps:['Each person teaches one point for five minutes.','They reflect first: one thing to keep, one to change.','Peers give one observation each.','Score it with the teach-back rubric.']},
+ {id:'stretch',t:'Move and match',kind:'break',min:5,size:'Any',online:1,use:'Restore energy when the group is flagging.',steps:['Call out statements about what you have covered.','People move, stand or raise a hand for true or false.','Ask one person on each side for the reason.','Go straight into the next task.']},
+ {id:'exit',t:'Exit ticket',kind:'close',min:5,size:'Any',online:1,use:'Get honest evidence on the way out.',steps:['Ask for one thing they learned, one thing that is still unclear and one thing they will use.','People answer in writing before leaving.','Read them the same day.','Send a short reply about what was unclear.']},
+ {id:'action',t:'One action, one date',kind:'close',min:10,size:'Any',online:1,use:'Turn intentions into follow-up.',steps:['Each person writes one action with a date.','Pairs test it: is it specific, and what could get in the way?','Agree on who will ask about it, and when.','Send it to their manager if everyone agreed to that.']}
 ];
 
 const TEMPLATES = [
