@@ -17,7 +17,7 @@ const dirty=new Set(), busy=new Set(), timers={};
 const say=t=>{$('#status').textContent=t};
 const stable=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort(([a],[b])=>a<b?-1:1)):x);
 function save(list,id,now){
-  const k=list+'/'+id; dirty.add(k);
+  const k=list+'/'+id; dirty.add(k);badgeCheck();
   if(mode==='local'){try{localStorage.setItem(KEY,JSON.stringify(S));dirty.clear();say('Saved in this browser only.')}catch{say('This browser will not store your work. Copy anything you want to keep.')}return}
   if(mode==='db'){say('Saving…');clearTimeout(timers[k]);timers[k]=setTimeout(()=>push(k),now?0:600)}
 }
@@ -74,7 +74,10 @@ let undoFn=null,tt;
 function toast(t,fn){$('#toast span').textContent=t;undoFn=fn;$('#undo').hidden=!fn;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,7000)}
 $('#undo').onclick=()=>{undoFn?.();$('#toast').hidden=true};
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied.')}catch{toast('Copying was blocked by the browser.')}}
-async function download(filename,data){try{await dl.save({filename,data});}catch(e){if(e?.code!=='declined')toast('The file could not be saved here.')}}
+const canSave=()=>!!dl||!window.claude;
+async function download(filename,data){
+  if(!dl){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/plain;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download=filename;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return}
+  try{await dl.save({filename,data});}catch(e){if(e?.code!=='declined')toast('The file could not be saved here.')}}
 
 // ---- Course ----
 const prog=id=>S.progress[id]||{};
@@ -90,9 +93,114 @@ function course(){
   <div class="days">${DAYS.map((d,i)=>`<div class="day"><div class="pic" style="background:var(--${['open','input','check'][i]})">${ART[['learn','design','evaluate'][i]]()}</div><h3>${d.name}</h3>${strip(d.blocks.map(([title,min,kind])=>({title,min,kind})))}<ul class="mods">${d.modules.map(id=>MODULES.find(m=>m.id===id)).map(m=>`<li><a href="#module-${m.id}">${tick(done(m))}<div><h3>${m.title}</h3><p>${m.out}</p></div><span>${m.min} min</span></a></li>`).join('')}${i===2?`<li><a href="#teachback">${tick(Object.values(S.teachbacks).some(x=>score(x).n===RUBRIC.length))}<div><h3>Teach-back</h3><p>Teach for 10 minutes, then get 5 minutes of feedback.</p></div><span>15 min each</span></a></li>`:''}</ul><p><strong>Before class:</strong> ${d.modules.reduce((n,id)=>n+MODULES.find(m=>m.id===id).min,0)} minutes in the app. ${d.end}</p><button data-a="day" data-i="${i}">Open day ${i+1} schedule</button></div>`).join('')}</div>
   <p class="note" style="margin:24px 0 0">Read the modules and take the quizzes before class, so that you can use the 2 hours together for practice. Day 3 has room for four teach-backs. With more people, run groups of four at the same time.</p></section>
   <section class="band tint"><h2>Optional practice day</h2><p>About a week after day 3, teach a real session while someone observes. Then get feedback and try the weak part again. Allow 3 hours and 15 minutes for one person.</p><button data-a="day" data-i="3">Open practice day schedule</button></section>
+  <section class="band"><div class="head"><h2 style="margin:0">Your trainer tools</h2><a class="btn" href="#tools">See all tools</a></div><div class="tools">${toolCards(['flashcards','questions','names','templates','live','activities'])}</div></section>
   ${n?`<section class="band tint"><h2>Quick review</h2><p>Up to five questions from the modules you have finished. Try it at the start of the next day and again a week after the course.${prog('review').date?` Last time: ${esc(prog('review').score)} of ${esc(prog('review').of)} on ${esc(nice(prog('review').date))}.`:''}</p><a class="btn pri" href="#review">Start review</a></section>`:''}
-  ${all?`<section class="band"><h2>You finished the course</h2><p>Write your name to make a completion record. It lists the modules you completed; it is not an accredited qualification.</p><div class="row"><input id="cname" aria-label="Your name" placeholder="Your name" style="max-width:320px"><button class="pri" data-a="${dl?'cert':'certcopy'}">${dl?'Download record':'Copy record'}</button></div></section>`:''}`;
+  ${all?`<section class="band"><h2>You finished the course</h2><p>Write your name to make a completion record. It lists the modules you completed; it is not an accredited qualification.</p><div class="row"><input id="cname" aria-label="Your name" placeholder="Your name" style="max-width:320px"><button class="pri" data-a="${canSave()?'cert':'certcopy'}">${canSave()?'Download record':'Copy record'}</button></div></section>`:''}`;
 }
+// ---- Tools ----
+const I=p=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const TOOLS=[
+ ['flashcards','Flashcards','Learn the key training words. Turn the card, then test yourself.','input','<path d="M4 8h12v12H4zM8 8V4h12v12h-4"/>','Learn'],
+ ['glossary','Glossary','Every training word explained in plain English.','check','<path d="M5 4h11l3 3v13H5zM9 9h6M9 13h6"/>','Learn'],
+ ['review','Quick review','Five questions from the modules you have finished.','practise','<path d="M9 9a3 3 0 1 1 4 3q-1 .6-1 2M12 18h.01"/><circle cx="12" cy="12" r="9.500"/>','Learn'],
+ ['module-outcomes','Outcome builder','Turn an idea into a clear outcome, piece by piece.','close','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l7-7"/>','Prepare'],
+ ['planner','Session planner','Build a timed plan and see if it has enough practice.','input','<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>','Prepare'],
+ ['templates','Word templates','Six forms and checklists to download and edit.','open','<path d="M6 3h9l4 4v14H6zM9 17h6M12 9v5M9.500 12l2.500 2.500 2.500-2.500"/>','Prepare'],
+ ['activities','Activity library','Sixteen activities with steps, time and group size.','practise','<path d="M12 3l2.600 5.800 6.400.7-4.800 4.300 1.400 6.200-5.600-3.200L6.400 20l1.400-6.200L3 9.500l6.400-.7z"/>','Prepare'],
+ ['live','Live timer','Run your plan with a big countdown for each block.','check','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>','In the room'],
+ ['names','Groups and name picker','Make fair groups in one tap, or pick a name.','close','<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 19q0-6 5-6t5 6M13 14q8-3 8 5"/>','In the room'],
+ ['questions','Question cards','Draw a good question for any moment in the session.','open','<path d="M4 5h16v11H11l-4 4v-4H4zM9 10h6"/>','In the room'],
+ ['teachback','Teach-back','Time a practice session, score it and give feedback.','input','<path d="M4 12l5 5L20 6"/>','Improve'],
+ ['progress','My progress','See your badges and save a backup of your work.','practise','<path d="M5 20V11M12 20V4M19 20v-6"/>','Improve']];
+const toolCards=ids=>TOOLS.filter(t=>!ids||ids.includes(t[0])).map(t=>`<a class="tool" href="#${t[0]}"><span class="tic" style="background:var(--${t[3]})">${I(t[4])}</span><span><b>${t[1]}</b>${t[2]}</span></a>`).join('');
+const wall=(t,p,x='')=>`<section class="band wall"><p style="margin-bottom:6px"><a href="#tools">All tools</a></p><h1>${t}</h1><p style="margin:0">${p}</p>${x}</section>`;
+const tools=()=>`<section class="band wall mh"><div><h1>Trainer tools</h1><p style="margin:0">Tap a tool to open it. They work on your phone, tablet or computer.</p></div>${ART.design()}</section><section class="band">${['Learn','Prepare','In the room','Improve'].map(g=>`<h2>${g}</h2><div class="tools">${toolCards(TOOLS.filter(t=>t[5]===g).map(t=>t[0]))}</div>`).join('')}</section>`;
+
+// Flashcards
+const FC={left:null,flip:false,seen:0};
+const known=()=>prog('cards').known||[];
+function dealt(){FC.left=shuffle(GLOSSARY.map(g=>g[0]).filter(t=>!known().includes(t)));FC.flip=false}
+function flashcards(){
+  if(!FC.left)dealt();
+  const k=known().length,top=wall('Flashcards',`${k} of ${GLOSSARY.length} words known.`,`<div class="meter"><i style="width:${k/GLOSSARY.length*100}%"></i></div>`),t=FC.left[0],g=GLOSSARY.find(x=>x[0]===t);
+  if(!g)return top+`<section class="band"><h2>You know every word</h2><p>Come back in a week and test yourself again.</p><button class="pri" data-a="fcreset">Start again</button></section>`;
+  return top+`<section class="band"><button class="card ${FC.flip?'flip':''}" id="fc" data-a="fcflip"><span>${FC.flip?esc(g[1]):esc(g[0])}</span><small>${FC.flip?esc(g[0]):'Say what it means, then tap to check'}</small></button><div class="row">${FC.flip?'<button class="pri" id="fcyes" data-a="fcyes">I knew it</button><button id="fcno" data-a="fcno">Show me again later</button>':''}${k?'<button data-a="fcreset">Reset all cards</button>':''}<a class="btn" href="#glossary">Open the glossary</a></div></section>`;
+}
+// Glossary
+let gq='';
+const glossList=()=>{const q=gq.trim().toLowerCase(),l=GLOSSARY.filter(g=>g.join(' ').toLowerCase().includes(q));return l.length?`<dl class="gloss">${l.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('')}</dl>`:'<p>No word matches. Try a shorter one.</p>'};
+const glossary=()=>wall('Glossary','Training words in plain English.')+`<section class="band"><label style="max-width:420px;margin-bottom:22px">Search<input id="g-q" type="search" data-g="1" value="${esc(gq)}" placeholder="debrief, outcome…"></label><div id="gl">${glossList()}</div></section>`;
+// Questions
+const Q={k:Object.keys(QUESTIONS)[0],i:0};
+const questions=()=>wall('Question cards','Choose the moment, then draw a question to ask your group.')+`<section class="band"><div class="chips" role="group" aria-label="Moment">${Object.keys(QUESTIONS).map((k,i)=>`<button id="qk${i}" data-a="qk" data-i="${i}" aria-pressed="${k===Q.k}">${k}</button>`).join('')}</div><div class="card flip still" aria-live="polite"><span>${QUESTIONS[Q.k][Q.i]}</span></div><div class="row"><button class="pri" id="qdraw" data-a="qdraw">Draw another</button><button data-a="qcopy">Copy question</button></div></section>`;
+// Groups and name picker
+const N={size:3,groups:null,pick:'',used:[]};let spin=0;
+const names=()=>[...new Set((prog('names').text||'').split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean))].slice(0,200);
+const groupView=()=>N.groups?`<div class="groups">${N.groups.map((g,i)=>`<div style="background:var(--${Object.keys(KIND)[i%6]})"><b>Group ${i+1}</b>${g.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`).join('')}</div><button data-a="gcopy">Copy groups</button>`:'';
+const namesView=()=>wall('Groups and name picker','Type the names once, then make groups or pick someone.')+`<section class="band two wide"><div><label>Names, one on each line<textarea id="nm" data-n="1" style="min-height:230px" placeholder="Amal&#10;Joseph&#10;Priya&#10;Sam">${esc(prog('names').text||'')}</textarea></label><p class="note" id="ncount" style="margin-top:8px">${names().length} names</p></div>
+ <div><h2>Pick a name</h2><div class="pickname" id="pn" aria-live="polite">${esc(N.pick||'Ready?')}</div><div class="row" style="margin-bottom:30px"><button class="pri" id="npick" data-a="npick">Pick a name</button><button data-a="nreset">Start the round again</button></div>
+ <h2>Make groups</h2><div class="row"><select id="gsize" aria-label="Group size" style="width:auto">${[2,3,4,5,6].map(n=>`<option value="${n}" ${n===N.size?'selected':''}>About ${n} in each</option>`).join('')}</select><button class="pri" id="gmake" data-a="gmake">Make groups</button></div><div id="gv" style="margin-top:18px">${groupView()}</div></div></section>`;
+// Templates
+const docText=d=>d.name+'\n\n'+d.blocks.map(([k,v])=>k==='c'?v.map(i=>'[ ] '+i).join('\n'):k==='t'?v.map(r=>r.join(' | ')).join('\n'):v).join('\n\n');
+const docHtml=d=>d.blocks.map(([k,v])=>k==='h'?`<h3>${v}</h3>`:k==='p'?`<p>${v}</p>`:k==='c'?`<ul class="ck">${v.map(i=>`<li>${i}</li>`).join('')}</ul>`:`<div class="scroll"><table class="form">${v.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`).join('');
+const templates=()=>wall('Word templates','Download a form, change what you need, and print it.')+`<section class="band">${DOCS.map((d,i)=>`<div class="doc"><div><h3>${d.name}</h3><p style="margin:0">${d.use}</p></div><div class="row">${canSave()?`<button class="pri" data-a="docword" data-i="${i}">Download Word</button>`:''}<button data-a="doccopy" data-i="${i}">Copy</button></div><details><summary>Preview</summary>${docHtml(d)}</details></div>`).join('')}</section>`;
+
+// ---- Progress and badges ----
+const full=r=>score(r).n===RUBRIC.length;
+const BADGES=[
+ ['First step','Finish one module',()=>MODULES.some(done)],
+ ...DAYS.map((d,i)=>[['Strong start','Course designer','People reader'][i],`Finish the day ${i+1} modules`,()=>d.modules.every(id=>done(MODULES.find(m=>m.id===id)))]),
+ ['Planner','Make a plan with an outcome and five blocks',()=>Object.values(S.plans).some(p=>p.goal&&p.blocks?.length>=5)],
+ ['In the room','Run a live session to the end',()=>!!prog('flags').live],
+ ['Brave trainer','Score all eight teach-back skills',()=>Object.values(S.teachbacks).some(full)],
+ ['Sharp memory','Get five out of five in a review',()=>prog('review').best===5],
+ ['Word master','Know every flashcard',()=>known().length>=GLOSSARY.length]];
+const earned=()=>BADGES.filter(b=>b[2]()).map(b=>b[0]);
+let had=null,bt;
+function badgeCheck(){if(!had)return;const now=earned(),fresh=now.filter(b=>!had.includes(b));had=now;if(!fresh.length)return;$('#badge b').textContent=fresh.join(' and ');$('#badge').hidden=false;clearTimeout(bt);bt=setTimeout(()=>$('#badge').hidden=true,5000);confetti()}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('div');c.className='confetti';c.setAttribute('aria-hidden','true');c.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:var(--${Object.keys(KIND)[i%6]});animation-delay:${Math.random()*.5}s;--x:${Math.round(Math.random()*160-80)}px"></i>`).join('');document.body.append(c);setTimeout(()=>c.remove(),3200)}
+const ring=(n,t)=>`<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${n} of ${t} modules complete"><circle cx="60" cy="60" r="50"/><circle class="on" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="${n/t*100} 100" transform="rotate(-90 60 60)" ${n?'':'style="display:none"'}/><text x="60" y="72" text-anchor="middle">${n}/${t}</text></svg>`;
+const medal=on=>`<svg class="medal ${on?'on':''}" viewBox="0 0 48 56" aria-hidden="true"><path d="M14 30L8 54l16-8 16 8-6-24z" class="rib"/><circle cx="24" cy="21" r="19"/><path d="M24 9l3.600 7.600 8.400 1-6.200 5.700 1.700 8.200-7.500-4.100-7.500 4.100 1.700-8.200-6.200-5.700 8.400-1z" class="st"/></svg>`;
+function progress(){
+  const n=MODULES.filter(done).length,e=earned(),next=MODULES.find(m=>!done(m)),r=prog('review');
+  return `<section class="band wall prog">${ring(n,MODULES.length)}<div><h1>My progress</h1><p>${e.length} of ${BADGES.length} badges earned.${r.date?` Last review: ${esc(r.score)} of ${esc(r.of)}.`:''}</p><a class="btn" href="#${next?'module-'+next.id:'planner'}">${next?'Next: '+next.title:'Plan a session'}</a></div></section>
+  <section class="band"><h2>By day</h2>${DAYS.map(d=>{const k=d.modules.filter(id=>done(MODULES.find(m=>m.id===id))).length;return `<div class="dayrow"><b>${d.name}</b><div class="meter"><i style="width:${k/d.modules.length*100}%"></i></div><span>${k} of ${d.modules.length}</span></div>`}).join('')}</section>
+  <section class="band tint"><h2>Badges</h2><ul class="badges">${BADGES.map(b=>{const on=e.includes(b[0]);return `<li>${medal(on)}<b>${b[0]}</b><span>${on?'Earned':b[1]}</span></li>`}).join('')}</ul></section>
+  <section class="band"><h2>Keep your work safe</h2><p>${mode==='db'?'Your work is saved to your account.':'Your work is saved only in this browser.'} Download a backup to keep a copy or to move to another device.</p><div class="row">${canSave()?'<button class="pri" data-a="backup">Download backup</button>':''}<label class="btn filebtn">Open a backup<input type="file" id="restore" accept=".json,application/json"></label></div></section>`;
+}
+// A backup file is outside data: keep only known fields, in the right types.
+function clean(list,d){
+  const s=(v,n=5000)=>String(v??'').slice(0,n);if(!d||typeof d!=='object')return null;
+  if(list==='plans')return {name:s(d.name,200),target:num(d.target,5,960,60),start:/^\d\d:\d\d$/.test(d.start)?d.start:'09:00',goal:s(d.goal,500),created:Number(d.created)||Date.now(),...(d.day&&{day:s(d.day,40)}),blocks:(Array.isArray(d.blocks)?d.blocks:[]).slice(0,100).map(b=>({title:s(b?.title,200),min:num(b?.min,1,480,10),kind:kindOf(b?.kind)}))};
+  if(list==='teachbacks')return {who:s(d.who,200),topic:s(d.topic,200),date:/^\d{4}-\d\d-\d\d$/.test(d.date)?d.date:today(),keep:s(d.keep),change:s(d.change),created:Number(d.created)||Date.now(),scores:Object.fromEntries(RUBRIC.filter(c=>d.scores?.[c[0]]).map(c=>[c[0],num(d.scores[c[0]],1,4,1)]))};
+  const o={};for(const [k,v] of Object.entries(d)){if(/^(a\d|score|of|best|live)$/.test(k)&&Number.isFinite(v))o[k]=v;else if(/^(note|text|date|b[012])$/.test(k))o[k]=s(v);else if(k==='known'&&Array.isArray(v))o[k]=v.filter(t=>GLOSSARY.some(g=>g[0]===t))}return o;
+}
+async function restore(file){
+  let d;try{if(file.size>5e6)throw 0;d=JSON.parse(await file.text());if(d?.app!=='train-the-trainer'||!d.data)throw 0}catch{return toast('That file is not a Train the Trainer backup.')}
+  if(answered.size<LISTS.length)return toast('Your saved work is still loading. Try again in a moment.');
+  const old=clone(S),ids=[];
+  for(const l of LISTS)for(const [id,v] of Object.entries(d.data[l]||{})){if(!/^[\w-]{1,60}$/.test(id)||id==='__proto__'||ids.length>400)continue;const c=clean(l,v);if(c){S[l][id]=c;ids.push([l,id])}}
+  had=null;ids.forEach(([l,id])=>save(l,id));render();
+  toast(`Backup opened: ${ids.length} items.`,()=>{had=null;ids.forEach(([l,id])=>{if(old[l][id])S[l][id]=old[l][id];else delete S[l][id];save(l,id)});render()});
+}
+
+// ---- Help ----
+let installer=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e;if(last==='help')render()});
+const help=()=>`<section class="band wall mh"><div><h1>How to use this site</h1><p style="margin:0">Three steps for each training day.</p></div>${ART.learn()}</section>
+ <section class="band"><ol class="how"><li><h3>Before class, learn</h3><p>Open the modules for the day. Read, answer the three questions, and practise the words with flashcards.</p><a href="#course">Open the course</a></li><li><h3>In class, practise</h3><p>Follow the 2-hour schedule. Build your outcome and your plan with the tools.</p><a href="#tools">Open the tools</a></li><li><h3>After class, improve</h3><p>Record a teach-back, read your feedback and check your progress.</p><a href="#progress">See my progress</a></li></ol></section>
+ <section class="band tint"><h2>Good to know</h2><dl class="gloss"><div><dt>Is my work saved?</dt><dd>${mode==='db'?'Yes. It is saved to your account, and only you can see it.':'Yes, but only in this browser. Use the same device each time, or download a backup from My progress.'}</dd></div><div><dt>Can I make the text bigger?</dt><dd>Yes. Tap AA at the top of the page.</dd></div>${canSpeak?'<div><dt>Can I listen instead of reading?</dt><dd>Yes. Tap Listen at the top of any module.</dd></div>':''}${window.claude?'':`<div><dt>Can I put it on my phone like an app?</dt><dd>${installer?'<button class="pri" data-a="install">Install the app</button>':'Yes. On iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the menu, then Install app or Add to Home screen.'} After your first visit, it also opens without the internet.</dd></div>`}</dl></section>`;
+
+// ---- Listen ----
+const canSpeak=!window.claude&&'speechSynthesis' in window;let speaking=false;
+function hush(){if(speaking){speaking=false;speechSynthesis.cancel()}}
+addEventListener('pagehide',hush);
+function speak(id){
+  if(speaking){hush();return render()}
+  const m=MODULES.find(x=>x.id===id),parts=[m.title,...m.body.flat()];speaking=true;speechSynthesis.cancel();
+  parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;if(i===parts.length-1)u.onend=()=>{if(speaking){speaking=false;refresh()}};speechSynthesis.speak(u)});render();
+}
+
 function steps(n){
   const p=plan(),b=back(),pn=Object.keys(S.plans).length,bn=Object.keys(S.teachbacks).length;
   return [['course','Learn',n===MODULES.length?'All modules complete':n+' of '+MODULES.length+' modules done',MODULES.find(m=>!done(m))],
@@ -127,7 +235,7 @@ function review(){
 }
 function moduleView(m){
   const i=MODULES.indexOf(m),nx=MODULES[i+1];
-  return `<section class="band wall mh"><div><p style="margin-bottom:6px"><a href="#course">All modules</a></p><h1>${m.title}</h1><p style="margin:0">By the end, you will be able to ${m.out[0].toLowerCase()+m.out.slice(1)}</p></div>${ART[m.id]?.()||''}</section>
+  return `<section class="band wall mh"><div><p style="margin-bottom:6px"><a href="#course">All modules</a></p><h1>${m.title}</h1><p style="margin:0">By the end, you will be able to ${m.out[0].toLowerCase()+m.out.slice(1)}</p>${canSpeak?`<button class="btn" id="listen" style="margin-top:16px" data-a="speak" data-i="${m.id}">${speaking?'Stop listening':'Listen'}</button>`:''}</div>${ART[m.id]?.()||''}</section>
   <div class="band lesson"><article>${m.body.map(([h,t])=>`<section><h2>${h}</h2><p>${t}</p></section>`).join('')}</article><aside class="sheet" aria-label="Key points">${m.sheet.map(s=>`<div>${s}</div>`).join('')}</aside></div>
   ${m.id==='outcomes'?builder():''}<section class="band tint"><h2>Try it</h2><label for="note" style="max-width:68ch;font-size:17px;margin-bottom:10px">${m.task}</label><textarea id="note" data-m="${m.id}" style="max-width:760px" placeholder="Write your answer. Only you can see it.">${esc(prog(m.id).note)}</textarea></section>
   <section class="band"><h2>Check yourself</h2>${m.quiz.map((q,j)=>{const a=prog(m.id)['a'+j],has=typeof a==='number',ok=a===q[2];
@@ -164,7 +272,7 @@ function planner(){
   const p=plan(),card=(t,a,i)=>`<button data-a="${a}" data-i="${i}"><h3>${t.name}</h3>${strip(t.blocks.map(([title,min,kind])=>({title,min,kind})))}<span class="note">${hm(t.target)}, ${t.blocks.length} blocks</span></button>`,tpl=`<h3>The three-day course</h3><div class="pick">${DAYS.map((t,i)=>card(t,'day',i)).join('')}</div><h3 style="margin-top:26px">Other sessions</h3><div class="pick duo">${card(PRACTICE,'day',3)}${TEMPLATES.map((t,i)=>card(t,'tpl',i)).join('')}<button data-a="blank"><h3>Empty plan</h3><span class="note">Add your own blocks</span></button></div>`;
   if(!p)return `<section class="band wall"><h1>Session planner</h1><p>Choose a starting point. You can change every block.</p></section><section class="band">${tpl}</section>`;
   let t=0;
-  return `<section class="band"><div class="head"><h1>Session planner</h1><div class="row"><select id="which" aria-label="Open a plan">${byNew('plans').map(([id,x])=>`<option value="${esc(id)}" ${id===curPlan?'selected':''}>${esc(x.name||'Untitled plan')}</option>`).join('')}</select>${p.blocks.length?'<a class="btn pri" href="#live">Run this session</a>':''}<button data-a="copyplan">Copy plan</button>${dl?'<button data-a="csv">Download CSV</button>':''}<button data-a="delplan">Delete plan</button></div></div>
+  return `<section class="band"><div class="head"><h1>Session planner</h1><div class="row"><select id="which" aria-label="Open a plan">${byNew('plans').map(([id,x])=>`<option value="${esc(id)}" ${id===curPlan?'selected':''}>${esc(x.name||'Untitled plan')}</option>`).join('')}</select>${p.blocks.length?'<a class="btn pri" href="#live">Run this session</a>':''}<button data-a="copyplan">Copy plan</button>${canSave()?'<button data-a="planword">Download Word</button><button data-a="csv">Download CSV</button>':''}<button data-a="delplan">Delete plan</button></div></div>
   <div class="set"><label>Session name<input id="p-name" data-p="name" value="${esc(p.name)}"></label><label>Starts at<input id="p-start" type="time" data-p="start" value="${esc(p.start)}"></label><label>Time available, minutes<input id="p-target" type="number" min="5" max="960" data-p="target" value="${esc(p.target)}"></label><label class="w">Outcome: what participants will be able to do<input id="p-goal" data-p="goal" value="${esc(p.goal)}" placeholder="Using the checklist, complete a handover with no missing fields"></label></div><div id="goal">${hints(p.goal||'')}</div>
   <div id="sum">${summary(p)}</div>
   <div>${p.blocks.map((b,i)=>{const at=clock(p.start,t);t+=b.min;const n=b.title||'block '+(i+1);return `<div class="blk"><time>${at}</time><input id="b-t${i}" aria-label="Block title" data-b="title" data-i="${i}" value="${esc(b.title)}"><select id="b-k${i}" aria-label="Type of ${esc(n)}" data-b="kind" data-i="${i}">${Object.entries(KIND).map(([k,l])=>`<option value="${k}" ${k===b.kind?'selected':''}>${l}</option>`).join('')}</select><input id="b-m${i}" class="min" type="number" min="1" max="480" aria-label="Minutes for ${esc(n)}" data-b="min" data-i="${i}" value="${esc(b.min)}"><div class="ic">${ib('up',i,'Move '+n+' up',!i)}${ib('down',i,'Move '+n+' down',i===p.blocks.length-1)}${ib('dup',i,'Duplicate '+n)}${ib('del',i,'Delete '+n)}</div></div>`}).join('')}
@@ -194,7 +302,7 @@ function live(){
   <div class="row"><button class="btn" id="lnext" data-a="lnext">${n?'Next block':'Finish session'}</button><button class="btn" id="lpause" data-a="lpause">${R.end?'Pause':'Resume'}</button><button class="btn" id="lplus" data-a="lplus">Add 1 minute</button><button class="btn" id="lback" data-a="lback" ${R.i?'':'disabled'}>Previous</button></div></section>
   <section class="band"><h2>${n?'Next: '+esc(n.title||'Untitled block')+', '+hm(n.min):'This is the last block'}</h2>${p.goal?`<p>Outcome: ${esc(p.goal)}</p>`:''}<ol class="runlist">${p.blocks.map((x,i)=>`<li class="${i<R.i?'past':i===R.i?'now':''}" ${i===R.i?'aria-current="step"':''}><i class="dot" style="background:var(--${kindOf(x.kind)})"></i>${esc(x.title||'Untitled block')}<span>${hm(x.min)}</span></li>`).join('')}</ol><button data-a="lend">End session</button></section>`;
 }
-function goTo(i){const p=S.plans[R.plan];R.i=i;if(i>=p.blocks.length){R.done=Date.now();R.end=0}else{R.left=p.blocks[i].min*60;R.end=Date.now()+R.left*1000}keepR();render()}
+function goTo(i){const p=S.plans[R.plan];R.i=i;if(i>=p.blocks.length){R.done=Date.now();R.end=0;if(!prog('flags').live){S.progress.flags={live:1};save('progress','flags',1)}}else{R.left=p.blocks[i].min*60;R.end=Date.now()+R.left*1000}keepR();render()}
 
 // ---- Teach-back ----
 const T={len:600,left:600,end:0};let tick1=0;
@@ -231,16 +339,18 @@ function activities(){return `<section class="band wall mh"><div><h1>Activities<
 
 // ---- Routing and events ----
 let last='';
+const VIEWS={course,planner,teachback,activities,live,review,tools,flashcards,glossary,questions,names:namesView,templates,progress,help};
 function render(){
-  const h=location.hash.slice(1)||'course',m=MODULES.find(x=>'module-'+x.id===h),v=m?'course':['planner','teachback','activities','live','review'].includes(h)?h:'course',nav={live:'planner',review:'course'}[v]||v;
+  if(!had&&answered.size===LISTS.length)had=earned();
+  const h=location.hash.slice(1)||'course',m=MODULES.find(x=>'module-'+x.id===h),v=m?'course':Object.hasOwn(VIEWS,h)?h:'course',nav={live:'planner',review:'tools',activities:'tools',flashcards:'tools',glossary:'tools',questions:'tools',names:'tools',templates:'tools',help:''}[v]??v;
   const f=document.activeElement?.id;
-  main.innerHTML=m?moduleView(m):{course,planner,teachback,activities,live,review}[v]();
+  main.innerHTML=m?moduleView(m):VIEWS[v]();
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   paint();paintLive();clearInterval(tick2);if(v==='live'&&R)tick2=setInterval(paintLive,500);
   if(last&&last!==h){scrollTo(0,0);main.focus({preventScroll:true})}else if(f)document.getElementById(f)?.focus({preventScroll:true});
   last=h;
 }
-addEventListener('hashchange',()=>{if(V.end)V={qs:[],ans:[]};render()});
+addEventListener('hashchange',()=>{hush();clearInterval(spin);if(V.end)V={qs:[],ans:[]};render()});
 const record=n=>`Completion record\n\n${n} completed the three-day Train the trainer course on ${nice(today())}.\n\nModules:\n${MODULES.map(m=>'- '+m.title).join('\n')}\n\nThis is a personal record, not an accredited qualification.\n`;
 const A={
   day:i=>{if(!answered.has('plans'))return toast('Your plans are still loading. Try again in a moment.');const t=[...DAYS,PRACTICE][i],old=byNew('plans').find(([,p])=>p.day===t.id);if(old)curPlan=old[0];else addPlan(t);if(location.hash==='#planner'){render();scrollTo(0,0)}else location.hash='planner'},
@@ -252,26 +362,40 @@ const A={
   delplan:()=>gone('plans',curPlan,'Plan deleted.',id=>curPlan=id), delback:()=>gone('teachbacks',curBack,'Teach-back deleted.',id=>curBack=id),
   copyplan:()=>copy(planText(plan())),
   csv:()=>{const p=plan();let t=0;const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};download('session-plan.csv','Start,Block,Type,Minutes\n'+p.blocks.map(b=>{const l=[clock(p.start,t),b.title,KIND[kindOf(b.kind)],b.min].map(q).join(',');t+=b.min;return l}).join('\n'))},
+  fcflip:()=>{FC.flip=!FC.flip;render()}, fcyes:()=>{const t=FC.left.shift();S.progress.cards={known:[...new Set([...known(),t])]};FC.flip=false;save('progress','cards');render();$('#fc')?.focus()},
+  fcno:()=>{FC.left.push(FC.left.shift());FC.flip=false;render();$('#fc').focus()}, fcreset:()=>{const old=known();S.progress.cards={known:[]};save('progress','cards',1);dealt();render();toast('Cards reset.',()=>{S.progress.cards={known:old};save('progress','cards',1);dealt();render()})},
+  qk:i=>{Q.k=Object.keys(QUESTIONS)[i];Q.i=0;render()}, qdraw:()=>{const n=QUESTIONS[Q.k].length;Q.i=(Q.i+1+Math.floor(Math.random()*(n-1)))%n;render()}, qcopy:()=>copy(QUESTIONS[Q.k][Q.i]),
+  gmake:()=>{const l=shuffle(names());if(l.length<2)return toast('Type at least two names first.');const c=Math.max(1,Math.round(l.length/N.size));N.groups=Array.from({length:c},(_,i)=>l.filter((_,k)=>k%c===i));$('#gv').innerHTML=groupView()},
+  gcopy:()=>copy(N.groups.map((g,i)=>`Group ${i+1}: ${g.join(', ')}`).join('\n')),
+  npick:()=>{const l=names();if(!l.length)return toast('Type some names first.');let pool=l.filter(n=>!N.used.includes(n));if(!pool.length){N.used=[];pool=l}const w=pool[Math.floor(Math.random()*pool.length)];N.used.push(w);N.pick=w;clearInterval(spin);const el=$('#pn'),stop=()=>{clearInterval(spin);el.textContent=w;el.classList.remove('spin');$('#ncount').textContent=`${l.length} names, ${l.filter(n=>!N.used.includes(n)).length} still to pick`};
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return stop();let k=0;el.classList.add('spin');spin=setInterval(()=>{if(++k>16)return stop();el.textContent=l[Math.floor(Math.random()*l.length)]},80)},
+  nreset:()=>{clearInterval(spin);N.used=[];N.pick='';render()},
+  docword:i=>download(DOCS[i].name.toLowerCase().replace(/ /g,'-')+'.docx',makeDocx(DOCS[i].name,DOCS[i].blocks)), doccopy:i=>copy(docText(DOCS[i])),
+  planword:()=>{const p=plan();let t=0;download('session-plan.docx',makeDocx(p.name||'Session plan',[['p','Outcome: '+(p.goal||'not written yet')],['t',[['Time','Activity','Type','Minutes'],...p.blocks.map(b=>{const l=[clock(p.start,t),b.title,KIND[kindOf(b.kind)],String(b.min)];t+=b.min;return l})]],['p','Ends at '+clock(p.start,t)]]))},
+  backup:()=>download('train-the-trainer-backup.json',JSON.stringify({app:'train-the-trainer',saved:today(),data:S},null,1)),
+  speak, install:async()=>{const e=installer;installer=null;await e?.prompt();render()},
   lstart:()=>{const p=plan();R={plan:curPlan,t0:Date.now(),total:total(p)};goTo(0)}, lnext:()=>goTo(R.i+1), lback:()=>goTo(R.i-1),
   lpause:()=>{if(R.end){R.left=rleft();R.end=0}else R.end=Date.now()+R.left*1000;keepR();render()},
   lplus:()=>{if(R.end)R.end+=60000;else R.left+=60;keepR();paintLive()},
   lend:()=>{const old=R;R=null;keepR();render();if(!old.done)toast('Session ended.',()=>{R=old;keepR();render()})},
   usegoal:()=>{if(!answered.has('plans'))return toast('Your plans are still loading. Try again in a moment.');if(!plan())addPlan({name:'New session',target:60,blocks:[]});const id=curPlan,p=plan(),old=p.goal;p.goal=built();save('plans',id);toast(`Outcome added to ${p.name||'your plan'}.`,()=>{if(S.plans[id]){S.plans[id].goal=old;save('plans',id);render()}})},
   answer:i=>{V.ans.push(+i);V.show=true;render();$('#vnext').focus()}, again:()=>{newReview();render();scrollTo(0,0)},
-  nextq:()=>{V.show=false;if(V.ans.length===V.qs.length){V.end=true;const s=V.qs.filter(([m,j],k)=>V.ans[k]===MODULES.find(x=>x.id===m).quiz[j][2]).length;S.progress.review={score:s,of:V.qs.length,date:today()};save('progress','review',1)}render();main.focus({preventScroll:true});scrollTo(0,0)},
+  nextq:()=>{V.show=false;if(V.ans.length===V.qs.length){V.end=true;const s=V.qs.filter(([m,j],k)=>V.ans[k]===MODULES.find(x=>x.id===m).quiz[j][2]).length;S.progress.review={score:s,of:V.qs.length,date:today(),best:Math.max(s,prog('review').best||0)};save('progress','review',1)}render();main.focus({preventScroll:true});scrollTo(0,0)},
   go:()=>{if(T.end){T.left=left();T.end=0}else T.end=Date.now()+T.left*1000;run();paint()}, reset:()=>{T.end=0;T.left=T.len;run();paint()},
   newback:()=>{const id=uid();S.teachbacks[id]={who:'',topic:'',date:today(),scores:{},keep:'',change:'',created:Date.now()};curBack=id;save('teachbacks',id,1);render();$('#r-who').focus()},
   openback:i=>{curBack=i;render();$('#r-who').focus()},
   copyback:()=>{const r=back();copy(`Teach-back feedback for ${r.who||'trainer'}${r.topic?': '+r.topic:''} (${nice(r.date)})\n\n${RUBRIC.filter(c=>r.scores?.[c[0]]).map(c=>`${c[1]}: ${r.scores[c[0]]}/4, ${c[r.scores[c[0]]+1]}`).join('\n')}\n\nKeep: ${r.keep||'-'}\nChange: ${r.change||'-'}`)},
   use:i=>{if(!answered.has('plans'))return toast('Your plans are still loading. Try again in a moment.');const a=ACTIVITIES.find(x=>x.id===i);if(!plan())addPlan({name:'New session',target:60,blocks:[]});const id=curPlan,p=plan(),b={title:a.t,min:a.min,kind:a.kind};p.blocks.push(b);save('plans',id);toast(`Added to ${p.name||'your plan'}.`,()=>{const q=S.plans[id],k=q?.blocks.map(x=>x.title).lastIndexOf(a.t);if(k>=0){q.blocks.splice(k,1);save('plans',id)}})},
-  cert:()=>name(n=>download('completion-record.txt',record(n))), certcopy:()=>name(n=>copy(record(n)))
+  cert:()=>name(n=>download('completion-record.docx',makeDocx('Completion record',[['p',`${n} completed the three-day Train the Trainer course on ${nice(today())}.`],['h','Modules completed'],...MODULES.map(m=>['p','✓  '+m.title]),['p','This is a personal record, not an accredited qualification.']]))), certcopy:()=>name(n=>copy(record(n)))
 };
 function name(f){const n=$('#cname').value.trim();n?f(n):(toast('Write your name first.'),$('#cname').focus())}
 function move(i,d){const p=plan(),[b]=p.blocks.splice(i,1);p.blocks.splice(i+d,0,b);save('plans',curPlan);render();const g=document.querySelectorAll('.blk')[i+d];(g.querySelector(`[data-a=${d<0?'up':'down'}]:not(:disabled)`)||g.querySelector('.ic button:not(:disabled)')).focus()}
 function gone(list,id,msg,set){const old=S[list][id];delete S[list][id];save(list,id,1);render();toast(msg,()=>{S[list][id]=old;set(id);save(list,id,1);render()})}
 main.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.i)});
 main.addEventListener('input',e=>{const t=e.target,d=t.dataset;
-  if(t.id==='note'){S.progress[d.m]={...prog(d.m),note:t.value};save('progress',d.m)}
+  if(d.g){gq=t.value;$('#gl').innerHTML=glossList()}
+  else if(d.n){S.progress.names={text:t.value};save('progress','names');$('#ncount').textContent=names().length+' names'}
+  else if(t.id==='note'){S.progress[d.m]={...prog(d.m),note:t.value};save('progress',d.m)}
   else if(d.p){const p=plan();p[d.p]=d.p==='target'?num(t.value,5,960,p.target):t.value;save('plans',curPlan);retime(p);if(d.p==='goal')$('#goal').innerHTML=hints(t.value)}
   else if(d.o){S.progress.outcomes={...prog('outcomes'),['b'+d.o]:t.value};save('progress','outcomes');$('#built').innerHTML=builtView()}
   else if(d.b){const p=plan(),b=p.blocks[d.i];b[d.b]=d.b==='min'?num(t.value,1,480,b.min):t.value;save('plans',curPlan);retime(p)}
@@ -281,6 +405,8 @@ main.addEventListener('input',e=>{const t=e.target,d=t.dataset;
 main.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(d.q){S.progress[d.m]={...prog(d.m),['a'+d.q]:+t.value};save('progress',d.m,1);render()}
   else if(d.s){const r=back();r.scores={...r.scores,[d.s]:+t.value};save('teachbacks',curBack);$('#verdict').textContent=verdict(r);$('#cmp').innerHTML=compare(r)}
+  else if(t.id==='gsize')N.size=+t.value;
+  else if(t.id==='restore'){if(t.files[0])restore(t.files[0]);t.value=''}
   else if(t.id==='which'){curPlan=t.value;render()}
   else if(t.id==='len'){T.len=T.left=t.value*60;T.end=0;run();paint()}
   else if(d.p==='target')t.value=plan().target; else if(d.b==='min')t.value=plan().blocks[d.i].min;
@@ -290,6 +416,11 @@ function start(d){
   for(const k of d.dirty||[]){const [l,id]=k.split('/');dirty.add(k);if(d.S?.[l]?.[id])S[l][id]=d.S[l][id]}
   run();render();connect();
 }
+// ---- Text size, and the installable app (only on the website) ----
+let z=1;try{z=[1,1.15,1.3].includes(+localStorage.getItem('ttt-size'))?+localStorage.getItem('ttt-size'):1}catch{}
+const size=()=>{main.style.zoom=z;$('#aa').setAttribute('aria-label',`Text size: ${z===1?'normal':z===1.15?'large':'extra large'}. Change it`)};size();
+$('#aa').onclick=()=>{z=z===1?1.15:z===1.15?1.3:1;try{localStorage.setItem('ttt-size',z)}catch{}size()};
+if(!window.claude&&/^http/.test(location.protocol)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l);navigator.serviceWorker?.register('sw.js').catch(()=>{})}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({S:clone(S),dirty:[...dirty,...busy],curPlan,curBack,T:{...T},F:{...F},V:clone(V),R:R&&clone(R)}));
 hot?.ready?hot.ready(start):start(hot?.data);

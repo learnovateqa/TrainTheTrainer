@@ -162,3 +162,53 @@ const DAYS = [
 ];
 const PRACTICE = {id:'practice-day',name:'Practice day: teach a real session',target:195,goal:'Using their own plan, teach a real session where every participant practises',
   blocks:[['Check the plan together',15,'check'],['Teach a real session, observed',75,'practise'],['Break',15,'break'],['Reflect, then feedback',30,'practise'],['Second try at the weak part',40,'practise'],['Next steps and close',20,'close']]};
+
+// ---- Tools content ----
+const GLOSSARY = [
+ ['Active learning','People learn by doing something, such as discussing, solving or practising, instead of only listening.'],
+ ['Audience profile','Short notes about who is coming: how many, their roles, what they know and what they need.'],
+ ['Backward design','Planning from the end: first the outcome, then the check, then the practice, then the input.'],
+ ['Bloom’s taxonomy','A list of thinking levels, from remembering facts up to creating something new.'],
+ ['Breakout group','A small group that works on a task before coming back to the main room.'],
+ ['Case study','A real or realistic story that people analyse to practise making decisions.'],
+ ['Cognitive load','How much new information the mind has to hold at one time. Too much stops learning.'],
+ ['Condition','The part of an outcome that says what people have to hand, such as “using the checklist”.'],
+ ['Debrief','A guided talk after an activity: what happened, what it means, and what to do next.'],
+ ['Energiser','A short activity that wakes the group up.'],
+ ['Evaluation','Finding out if the training worked, both in the room and later at work.'],
+ ['Exit ticket','One or two quick questions that people answer before they leave.'],
+ ['Facilitator','Someone who guides people to think and take part, instead of giving all the answers.'],
+ ['Formative check','A quick check during the session, so you can fix problems while there is time.'],
+ ['Icebreaker','A short opening activity that helps people feel comfortable with each other.'],
+ ['Job aid','A one-page guide that people use while they work, such as a checklist.'],
+ ['Kirkpatrick model','Four levels of evaluation: reaction, learning, behaviour and results.'],
+ ['Learning outcome','A sentence that says what people will be able to do by the end.'],
+ ['Needs analysis','Finding out what people should do, what they do now, and why there is a gap.'],
+ ['Open question','A question that cannot be answered with only yes or no.'],
+ ['Parking board','A place to write questions that matter, but that you will answer later.'],
+ ['Recall practice','Trying to remember something without looking. It makes memory stronger.'],
+ ['Rubric','A table that describes each level of performance, so that scoring is fair.'],
+ ['Scaffolding','Extra help at the start that you slowly take away as people improve.'],
+ ['Standard','The part of an outcome that says how well it must be done, such as “with no errors”.'],
+ ['Teach-back','A trainee teaches a short session, then gets feedback on it.'],
+ ['Transfer','Using at work what you learned in training.'],
+ ['Wait time','The three to five seconds of silence you leave after asking a question.']
+];
+
+const QUESTIONS = {
+ 'Start the session':['What would make today worth your time?','What do you already do well in this area?','When did you last see this go wrong? What happened?','What is one question you hope we answer today?','What does a good result look like in your job?'],
+ 'Make people think':['What would you do first, and why?','What could go wrong with that idea?','How would you explain this to a new colleague?','What is the difference between these two examples?','What would change if you had half the time?'],
+ 'Check understanding':['Can you show me the first two steps?','What are the three key points, without looking at your notes?','Which part is still unclear?','How would you know that it was done correctly?','What mistake would a beginner make here?'],
+ 'Debrief an activity':['What happened in your group?','What surprised you?','What does that tell us about how we work?','What helped, and what got in the way?','What will you do differently next time?'],
+ 'When the room is quiet':['Take one minute and write down one idea. Who will share a neighbour’s idea?','Which side do you agree with, A or B? Why?','What would your most difficult customer say about this?','On a scale of 1 to 5, how confident do you feel? What would move you up by one?','What question do you think others are too polite to ask?']
+};
+
+// Block types: ['h', heading], ['p', text], ['c', checklist items], ['t', table rows]
+const DOCS = [
+ {name:'Needs analysis questions',use:'Ask these before you agree to run any training.',blocks:[['h','About the request'],['t',[['Question','Answer'],['Who asked for this training?',''],['What should people do differently afterwards?',''],['How will we see the change?',''],['What happens if we do nothing?','']]],['h','About the gap'],['t',[['Question','Answer'],['Could they do it if they really had to?',''],['Do they have the tools and the time?',''],['Do they know what is expected?',''],['Is training the right answer? Why?','']]],['h','About the people'],['t',[['Question','Answer'],['How many people, and in what roles?',''],['What do they already know?',''],['Language and access needs',''],['What will their manager do afterwards?','']]]]},
+ {name:'Session plan',use:'A blank plan to fill in by hand or on a computer.',blocks:[['t',[['Session title',''],['Date, time and place',''],['Number of people',''],['Outcome: what participants will be able to do','']]],['h','Timetable'],['t',[['Time','What the trainer does','What participants do','Materials'],['','','',''],['','','',''],['','','',''],['','','',''],['','','',''],['','','','']]],['h','If we run late, we will cut'],['p','______________________________________________']]},
+ {name:'Training day checklist',use:'Go through it the day before and on the morning.',blocks:[['h','The day before'],['c',['Send the joining message with time, place and pre-reading','Print handouts and one spare set','Test slides, sound and videos','Rehearse the opening and all the instructions aloud','Confirm access and language needs']],['h','One hour before'],['c',['Set out tables for the activity','Check that the screen can be read from the back','Put out pens, sticky notes and name cards','Write the outcome where everyone can see it','Set the timer']],['h','Afterwards'],['c',['Read the exit tickets the same day','Send the notes and any answers you promised','Write down one thing to change next time','Put the follow-up date in the calendar']]]},
+ {name:'Participant feedback form',use:'Hand it out in the last five minutes.',blocks:[['t',[['Session',''],['Date','']]],['h','Please tick one box in each row'],['t',[['','Not at all','A little','Mostly','Completely'],['I can use this in my job','','','',''],['I had enough time to practise','','','',''],['The instructions were clear','','','',''],['I felt comfortable asking questions','','','','']]],['h','Your own words'],['t',[['The most useful part was',''],['One thing that is still unclear',''],['One thing I would change','']]]]},
+ {name:'Teach-back observation form',use:'A paper version of the teach-back rubric. Score 1 to 4.',blocks:[['t',[['Trainer',''],['Topic',''],['Observer','']]],['t',[['Skill','Score 1 to 4','What I saw or heard'],...RUBRIC.map(c=>[c[1],'',''])]],['t',[['One thing to keep',''],['One thing to change','']]]]},
+ {name:'Action plan',use:'Each person leaves with one clear action.',blocks:[['t',[['Name',''],['One thing I will do',''],['By this date',''],['What could get in the way',''],['Who will help me',''],['Who will ask me about it, and when','']]],['h','Follow-up after four weeks'],['t',[['Did I do it?',''],['What changed?',''],['What is next?','']]]]}
+];

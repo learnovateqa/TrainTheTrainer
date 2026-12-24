@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Train the trainer</title>
-<meta name="claude:search" content="A train the trainer web app, also called training of trainers (TOT or TTT). New trainers follow a three-day course, two hours a day, of eight short modules with quizzes, build timed session plans, run them live with a countdown for each block, write outcomes with a guided builder, test their memory, score teach-backs against a rubric and pick from a library of facilitation activities. Bright yellow training-room look with animated illustrations of trainers, white flipchart sheets and marker lettering. Also a trainer course, facilitator toolkit, workshop planner or agenda builder.">
+<meta name="claude:search" content="A train the trainer web app, also called training of trainers (TOT or TTT). New trainers follow a three-day course, two hours a day, of eight short modules with quizzes, build timed session plans, run them live with a countdown for each block, write outcomes with a guided builder, test their memory, score teach-backs and use trainer tools: flashcards, glossary, question cards, group maker, name picker, Word templates and activities. Badges track progress. Bright yellow training-room look with animated illustrations of trainers, white flipchart sheets and marker lettering. Also a trainer course, facilitator toolkit, workshop planner or agenda builder.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Shantell+Sans:wght@600;700&display=swap">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<header><a class="brand" href="#course">Train the trainer</a><nav aria-label="Main"><a href="#course">Course</a><a href="#planner">Planner</a><a href="#teachback">Teach-back</a><a href="#activities">Activities</a></nav></header>
+<header><a class="brand" href="#course">Train the trainer<small>Elevate with Ms. Maria</small></a><nav aria-label="Main"><a href="#course"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Home</a><a href="#tools"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Tools</a><a href="#planner"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Planner</a><a href="#teachback"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Teach-back</a><a href="#progress"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Progress</a></nav><div class="hx"><a class="btn" href="#help">Help</a><button type="button" id="aa">AA</button></div></header>
 <main id="main" tabindex="-1"></main>
-<footer><p id="status" role="status">Loading your saved work…</p></footer>
+<footer><p id="status" role="status">Loading your saved work…</p><p><a href="https://learnovateqa.github.io/elevatewithmsmaria/">All courses from Elevate with Ms. Maria</a></p></footer>
+<div id="badge" role="status" hidden>New badge: <b></b></div>
 <div id="toast" role="status" hidden><span></span><button type="button" id="undo">Undo</button></div>
-<script src="content.js"></script><script src="art.js"></script><script src="app.js"></script>
+<script src="content.js"></script><script src="docx.js"></script><script src="art.js"></script><script src="app.js"></script>
 </body></html>
