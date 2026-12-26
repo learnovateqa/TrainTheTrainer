@@ -113,7 +113,7 @@ const TOOLS=[
  ['teachback','Teach-back','Time a practice session, score it and give feedback.','input','<path d="M4 12l5 5L20 6"/>','Improve'],
  ['progress','My progress','See your badges and save a backup of your work.','practise','<path d="M5 20V11M12 20V4M19 20v-6"/>','Improve']];
 const toolCards=ids=>TOOLS.filter(t=>!ids||ids.includes(t[0])).map(t=>`<a class="tool" href="#${t[0]}"><span class="tic" style="background:var(--${t[3]})">${I(t[4])}</span><span><b>${t[1]}</b>${t[2]}</span></a>`).join('');
-const wall=(t,p,x='')=>`<section class="band wall"><p style="margin-bottom:6px"><a href="#tools">All tools</a></p><h1>${t}</h1><p style="margin:0">${p}</p>${x}</section>`;
+const wall=(t,p,x='')=>`<section class="band wall withpal"><div><p style="margin-bottom:6px"><a href="#tools">All tools</a></p><h1>${t}</h1><p style="margin:0">${p}</p>${x}</div>${PAL()}</section>`;
 const tools=()=>`<section class="band wall mh"><div><h1>Trainer tools</h1><p style="margin:0">Tap a tool to open it. They work on your phone, tablet or computer.</p></div>${ART.design()}</section><section class="band">${['Learn','Prepare','In the room','Improve'].map(g=>`<h2>${g}</h2><div class="tools">${toolCards(TOOLS.filter(t=>t[5]===g).map(t=>t[0]))}</div>`).join('')}</section>`;
 
 // Flashcards
@@ -163,7 +163,7 @@ const ring=(n,t)=>`<svg class="ring" viewBox="0 0 120 120" role="img" aria-label
 const medal=on=>`<svg class="medal ${on?'on':''}" viewBox="0 0 48 56" aria-hidden="true"><path d="M14 30L8 54l16-8 16 8-6-24z" class="rib"/><circle cx="24" cy="21" r="19"/><path d="M24 9l3.600 7.600 8.400 1-6.200 5.700 1.700 8.200-7.500-4.100-7.500 4.100 1.700-8.200-6.200-5.700 8.400-1z" class="st"/></svg>`;
 function progress(){
   const n=MODULES.filter(done).length,e=earned(),next=MODULES.find(m=>!done(m)),r=prog('review');
-  return `<section class="band wall prog">${ring(n,MODULES.length)}<div><h1>My progress</h1><p>${e.length} of ${BADGES.length} badges earned.${r.date?` Last review: ${esc(r.score)} of ${esc(r.of)}.`:''}</p><a class="btn" href="#${next?'module-'+next.id:'planner'}">${next?'Next: '+next.title:'Plan a session'}</a></div></section>
+  return `<section class="band wall prog">${ring(n,MODULES.length)}<div><h1>My progress</h1><p>${e.length} of ${BADGES.length} badges earned.${r.date?` Last review: ${esc(r.score)} of ${esc(r.of)}.`:''}</p><a class="btn" href="#${next?'module-'+next.id:'planner'}">${next?'Next: '+next.title:'Plan a session'}</a></div>${PAL('#7ed3a4')}</section>
   <section class="band"><h2>By day</h2>${DAYS.map(d=>{const k=d.modules.filter(id=>done(MODULES.find(m=>m.id===id))).length;return `<div class="dayrow"><b>${d.name}</b><div class="meter"><i style="width:${k/d.modules.length*100}%"></i></div><span>${k} of ${d.modules.length}</span></div>`}).join('')}</section>
   <section class="band tint"><h2>Badges</h2><ul class="badges">${BADGES.map(b=>{const on=e.includes(b[0]);return `<li>${medal(on)}<b>${b[0]}</b><span>${on?'Earned':b[1]}</span></li>`}).join('')}</ul></section>
   <section class="band"><h2>Keep your work safe</h2><p>${mode==='db'?'Your work is saved to your account.':'Your work is saved only in this browser.'} Download a backup to keep a copy or to move to another device.</p><div class="row">${canSave()?'<button class="pri" data-a="backup">Download backup</button>':''}<label class="btn filebtn">Open a backup<input type="file" id="restore" accept=".json,application/json"></label></div></section>`;

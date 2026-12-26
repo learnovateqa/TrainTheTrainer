@@ -105,3 +105,9 @@ footer{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
 @media(max-width:640px){.tools,.badges,.gloss{grid-template-columns:minmax(0,1fr)}.doc{grid-template-columns:minmax(0,1fr)}.dayrow{grid-template-columns:minmax(0,1fr) 60px;gap:6px 14px}.dayrow b{grid-column:1/-1}.ring{width:120px}.hx .btn{padding-inline:11px}}
 @media print{header,nav,footer,.btn,button{display:none!important}}
 @media(min-width:641px){.tools:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Cute touches */
+.withpal{display:flex;gap:20px;justify-content:space-between;align-items:center}.withpal>div{flex:1}.pal{width:clamp(84px,14vw,136px);height:auto;flex:none;overflow:visible}.prog .pal{margin-left:auto}
+.card,.tool,.pic{border-radius:22px}.btn,button{border-radius:14px}
+@media(max-width:640px){.prog .pal{display:none}}
+@media(prefers-reduced-motion:no-preference){.hop{transform-box:fill-box;transform-origin:50% 100%;animation:hop 2.4s ease-in-out infinite}.tool:hover .tic{animation:wig .5s ease-in-out}}
+@keyframes hop{0%,55%,100%{transform:none}62%{transform:scale(1.06,.92)}74%{transform:translateY(-12px) scale(.96,1.05)}86%{transform:scale(1.05,.94)}}@keyframes wig{30%{transform:rotate(-10deg) scale(1.08)}70%{transform:rotate(9deg) scale(1.08)}}
