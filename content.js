@@ -212,3 +212,30 @@ const DOCS = [
  {name:'Teach-back observation form',use:'A paper version of the teach-back rubric. Score 1 to 4.',blocks:[['t',[['Trainer',''],['Topic',''],['Observer','']]],['t',[['Skill','Score 1 to 4','What I saw or heard'],...RUBRIC.map(c=>[c[1],'',''])]],['t',[['One thing to keep',''],['One thing to change','']]]]},
  {name:'Action plan',use:'Each person leaves with one clear action.',blocks:[['t',[['Name',''],['One thing I will do',''],['By this date',''],['What could get in the way',''],['Who will help me',''],['Who will ask me about it, and when','']]],['h','Follow-up after four weeks'],['t',[['Did I do it?',''],['What changed?',''],['What is next?','']]]]}
 ];
+
+// ---- Warm-up games ----
+// [id, name, what it is, colour, minutes, day it suits (0 = any), how to play]
+const GAMES = [
+ ['wheel','Spin the wheel','Spin it and answer a fun question about yourself.','open',5,1,'Take turns to spin. Answer in 20 seconds. Anyone may pass and spin again.'],
+ ['match','Match the pairs','Find each training word and its meaning. Two teams take turns.','input',7,2,'Turn over two cards. A pair wins a point and another turn. If they do not match, the other team plays.'],
+ ['myth','Myth or fact','Eight statements about training. Can the group spot the myths?','check',6,3,'Read the statement aloud. People stand for fact and stay seated for myth, or show a thumb up or down. Then tap the group’s answer.'],
+ ['choose','This or that','Two choices, no wrong answer. Move to a side and say why.','close',5,0,'Point to one side of the room for each choice. People move, then tap each card to count them. Ask one person from each side why.'],
+ ['scramble','Word scramble','The letters are mixed up. The first team to solve the word wins a point.','practise',5,0,'Teams shout the word. Tap the team that was first. Use the hint if everyone is stuck.']
+];
+const WHEEL = ['What is one small thing that made you smile this week?','What is something you can teach someone in one minute?','Who was your favourite teacher, and why?','Which food could you eat every day?','What was your first job?','Act out your job without speaking. Can we guess it?','What is one thing you hope to do better after today?','Which song gives you energy in the morning?'];
+const CHOICES = [['Tea','Coffee'],['Early bird','Night owl'],['Learn by watching','Learn by trying'],['Teach 5 people','Teach 50 people'],['A quiet group','A very noisy group'],['No slides','No handouts'],['Plan every minute','Go with the flow'],['Speak first','Speak last']];
+const PAIRS = [['Icebreaker','Helps people relax at the start'],['Debrief','A guided talk after an activity'],['Outcome','What people will be able to do'],['Rubric','A table for fair scoring'],['Job aid','A one-page guide to use at work'],['Exit ticket','A quick question before leaving'],['Wait time','Silence after you ask a question'],['Open question','Needs more than yes or no'],['Energiser','Wakes the group up'],['Parking board','Keeps questions for later']];
+// [statement, is it a fact?, why]
+const MYTHS = [
+ ['A short quiz helps people remember, even without a grade.',true,'Trying to remember something makes the memory stronger.'],
+ ['Each person has one learning style, and training must match it.',false,'Studies have not shown that matching a style improves learning. Everyone gains from words, pictures and practice together.'],
+ ['Silence after a question means nobody knows the answer.',false,'People often just need time to think. Wait three to five seconds.'],
+ ['Practice spread over several days works better than one long practice.',true,'Coming back to a skill after a break helps it last.'],
+ ['People remember 10% of what they read and 90% of what they do.',false,'Practice does help, but these neat numbers do not come from real research.'],
+ ['If people liked the training, it worked.',false,'Enjoyment is good, but check what people can do, in the room and later at work.'],
+ ['Training can fix any problem at work.',false,'Sometimes the problem is time, tools or unclear rules. Find the cause first.'],
+ ['Giving clear instructions before you hand out materials helps people listen.',true,'Once people have something in their hands, they start to read it.'],
+ ['“Any questions?” is the best way to check understanding.',false,'Many people stay quiet. Ask them to show or explain it instead.'],
+ ['Adults learn more easily when they can connect new ideas to their own experience.',true,'New ideas are easier to keep when they join something people already know.']
+];
+const SCRAMBLE = ['Debrief','Rubric','Icebreaker','Energiser','Evaluation','Facilitator','Standard','Condition','Transfer','Scaffolding'];

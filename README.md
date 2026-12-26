@@ -1,6 +1,6 @@
 # Train the trainer
 
-A small web app for people learning to run training: a three-day course (2 hours a day, eight modules) with quizzes, a quick review, an outcome builder, a session planner with a live countdown mode, a teach-back rubric with timer, an activity library, flashcards, a glossary, question cards, a group maker, Word templates and progress badges.
+A small web app for people learning to run training: a three-day course (2 hours a day, eight modules) with quizzes, a quick review, an outcome builder, a session planner with a live countdown mode, a teach-back rubric with timer, an activity library, warm-up games, flashcards, a glossary, question cards, a group maker, Word templates and progress badges.
 
 Plain HTML, CSS and JavaScript, with no build step. Open `index.html`, or serve the folder from any static host such as GitHub Pages.
 
