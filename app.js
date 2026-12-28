@@ -91,7 +91,7 @@ function course(){
   <section class="band tint"><div class="head"><h2 style="margin:0">Play before you start</h2><span class="note">5 to 7 minutes, while people arrive</span></div><div class="tools">${gameCards(GAMES.filter(g=>g[5]))}</div></section>
   <section class="band path"><h2>From course to real session</h2><div class="steps">${steps(n)}</div></section>
   <section class="band" style="padding-top:0"><div class="head"><h2 style="margin:0">${n} of ${MODULES.length} modules complete</h2><span class="note">Three days, 2 hours a day</span></div>
-  <div class="days">${DAYS.map((d,i)=>`<div class="day"><div class="pic" style="background:var(--${['open','input','check'][i]})">${ART[['learn','design','evaluate'][i]]()}</div><h3>${d.name}</h3>${strip(d.blocks.map(([title,min,kind])=>({title,min,kind})))}<ul class="mods">${d.modules.map(id=>MODULES.find(m=>m.id===id)).map(m=>`<li><a href="#module-${m.id}">${tick(done(m))}<div><h3>${m.title}</h3><p>${m.out}</p></div><span>${m.min} min</span></a></li>`).join('')}${i===2?`<li><a href="#teachback">${tick(Object.values(S.teachbacks).some(x=>score(x).n===RUBRIC.length))}<div><h3>Teach-back</h3><p>Teach for 10 minutes, then get 5 minutes of feedback.</p></div><span>15 min each</span></a></li>`:''}</ul><p><strong>Warm-up game:</strong> <a href="#games-${GAMES.find(g=>g[5]===i+1)[0]}">${GAMES.find(g=>g[5]===i+1)[1]}</a></p><p><strong>Before class:</strong> ${d.modules.reduce((n,id)=>n+MODULES.find(m=>m.id===id).min,0)} minutes in the app. ${d.end}</p><button data-a="day" data-i="${i}">Open day ${i+1} schedule</button></div>`).join('')}</div>
+  <div class="days">${DAYS.map((d,i)=>`<div class="day"><div class="pic" style="background:var(--${['open','input','check'][i]})">${ART[['learn','design','evaluate'][i]]()}</div><h3>${d.name}</h3>${strip(d.blocks.map(([title,min,kind])=>({title,min,kind})))}<ul class="mods">${d.modules.map(id=>MODULES.find(m=>m.id===id)).map(m=>`<li><a href="#module-${m.id}">${tick(done(m))}<div><h3>${m.title}</h3><p>${m.out}</p></div><span>${m.min} min</span></a></li>`).join('')}${i===2?`<li><a href="#teachback">${tick(Object.values(S.teachbacks).some(x=>score(x).n===RUBRIC.length))}<div><h3>Teach-back</h3><p>Teach for 10 minutes, then get 5 minutes of feedback.</p></div><span>15 min each</span></a></li>`:''}</ul><p><strong>Warm-up game:</strong> <a href="#games-${GAMES.find(g=>g[5]===i+1)[0]}">${GAMES.find(g=>g[5]===i+1)[1]}</a></p><p><strong>Before class:</strong> ${d.modules.reduce((n,id)=>n+MODULES.find(m=>m.id===id).min,0)} minutes in the app. ${d.end}</p><a class="btn pri" href="#class-${i+1}">Open day ${i+1} slides</a> <button data-a="day" data-i="${i}">Open day ${i+1} schedule</button></div>`).join('')}</div>
   <p class="note" style="margin:24px 0 0">Read the modules and take the quizzes before class, so that you can use the 2 hours together for practice. Day 3 has room for four teach-backs. With more people, run groups of four at the same time.</p></section>
   <section class="band tint"><h2>Optional practice day</h2><p>About a week after day 3, teach a real session while someone observes. Then get feedback and try the weak part again. Allow 3 hours and 15 minutes for one person.</p><button data-a="day" data-i="3">Open practice day schedule</button></section>
   <section class="band"><div class="head"><h2 style="margin:0">Your trainer tools</h2><a class="btn" href="#tools">See all tools</a></div><div class="tools">${toolCards(['flashcards','questions','names','templates','live','activities'])}</div></section>
@@ -108,6 +108,7 @@ const TOOLS=[
  ['planner','Session planner','Build a timed plan and see if it has enough practice.','input','<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>','Prepare'],
  ['templates','Word templates','Six forms and checklists to download and edit.','open','<path d="M6 3h9l4 4v14H6zM9 17h6M12 9v5M9.500 12l2.500 2.500 2.500-2.500"/>','Prepare'],
  ['activities','Activity library','Sixteen activities with steps, time and group size.','practise','<path d="M12 3l2.600 5.800 6.400.7-4.800 4.300 1.400 6.200-5.600-3.200L6.400 20l1.400-6.200L3 9.500l6.400-.7z"/>','Prepare'],
+ ['class','Class discussion','Slides and a handout for each 2-hour class.','input','<path d="M3 4h18v12H3zM12 16v4M8 20h8M7 8h10M7 12h6"/>','In the room'],
  ['games','Warm-up games','Five quick games to play before class starts.','close','<path d="M7 8h10q4 0 4 6t-3 5q-2 0-4-4h-4q-2 4-4 4-3 0-3-5t4-6zM8 10.500v4M6 12.500h4M16 11h.01M17.500 13.500h.01"/>','In the room'],
  ['live','Live timer','Run your plan with a big countdown for each block.','check','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>','In the room'],
  ['names','Groups and name picker','Make fair groups in one tap, or pick a name.','close','<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 19q0-6 5-6t5 6M13 14q8-3 8 5"/>','In the room'],
@@ -128,6 +129,34 @@ function flashcards(){
   if(!g)return top+`<section class="band"><h2>You know every word</h2><p>Come back in a week and test yourself again.</p><button class="pri" data-a="fcreset">Start again</button></section>`;
   return top+`<section class="band"><button class="card ${FC.flip?'flip':''}" id="fc" data-a="fcflip"><span>${FC.flip?esc(g[1]):esc(g[0])}</span><small>${FC.flip?esc(g[0]):'Say what it means, then tap to check'}</small></button><div class="row">${FC.flip?'<button class="pri" id="fcyes" data-a="fcyes">I knew it</button><button id="fcno" data-a="fcno">Show me again later</button>':''}${k?'<button data-a="fcreset">Reset all cards</button>':''}<a class="btn" href="#glossary">Open the glossary</a></div></section>`;
 }
+// Class discussion: slides for the screen, a slide timer and trainee handouts.
+// Speaking notes load only inside Claude, from a private file that is not on the website.
+if(window.claude){const s=document.createElement('script');s.src='notes.js';s.onload=()=>{if(last.startsWith('class'))render()};document.head.append(s)}
+const C={day:0,i:[0,0,0],full:false,notes:false,left:null,end:0};let ct=0;
+const slideArt=s=>s.art?`<div class="sart ${s.art}">${s.art==='scene'?SCENE:ART[s.art]()}</div>`:'';
+function slide(s,d){
+  const li=(l,t)=>`<${t}>${l.map(x=>{const m=t==='ul'&&x.match(/^([A-Z]\w+): (.+)$/);return `<li>${m?`<b>${m[1]}:</b> ${m[2]}`:x}</li>`}).join('')}</${t}>`;
+  const kind=DAYS[d].blocks[s.b][2];
+  return `<div class="slide ${s.art&&!s.pair?'has':''} ${s.l?.length>5?'many':''}" style="--k:var(--${kind})"><div class="sbody"><h2>${s.t}</h2>${s.l?li(s.l,'ul'):''}${s.steps?li(s.steps,'ol'):''}${s.pair?`<div class="spair">${s.pair.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div>`:''}${s.task?`<p class="stask">${s.task}</p>`:''}</div>${s.pair?'':slideArt(s)}</div>`;
+}
+const cleft=()=>C.end?Math.max(0,Math.ceil((C.end-Date.now())/1000)):C.left??SLIDES[C.day][C.i[C.day]].min*60;
+function paintClass(){const e=$('#ctime');if(!e)return;const n=cleft();e.textContent=mmss(n);e.classList.toggle('zero',!n);if(C.end&&!n){C.end=0;C.left=0;clearInterval(ct);$('#cplay').textContent='Time is up'}}
+function goSlide(n){const l=SLIDES[C.day].length;n=Math.max(0,Math.min(l-1,n));if(n===C.i[C.day])return;C.i[C.day]=n;stopClass();render()}
+function stopClass(){clearInterval(ct);C.end=0;C.left=null}
+function classView(){
+  const m=location.hash.match(/^#class-([123])$/);
+  if(!m){C.full=false;return wall('Class discussion','Slides for your screen and a handout for your trainees, matched to each 2-hour class.')+`<section class="band">${DAYS.map((d,i)=>`<div class="doc"><div><h3>${d.name}</h3><p style="margin:0">${SLIDES[i].length} slides, 2 hours. ${d.end}</p></div><div class="row"><a class="btn pri" href="#class-${i+1}">Open slides</a>${canSave()?`<button data-a="handout" data-i="${i}">Download handout</button>${window.NOTES?`<button data-a="notesword" data-i="${i}">Download my notes</button>`:''}`:`<button data-a="handcopy" data-i="${i}">Copy handout</button>`}</div></div>`).join('')}</section>`}
+  if(C.day!==m[1]-1){C.day=m[1]-1;stopClass()}
+  const d=C.day,i=C.i[d],s=SLIDES[d][i],n=SLIDES[d].length,b=DAYS[d].blocks[s.b],at=SLIDES[d].slice(0,i).reduce((t,x)=>t+x.min,0),nt=window.NOTES?.[d]?.[i];
+  return `<section class="deck ${C.full?'full':''}"><div class="dtop"><a href="#class">All days</a><span>${DAYS[d].name}</span><span>${b[0]} · minute ${at} to ${at+s.min}</span></div>
+  ${slide(s,d)}
+  <div class="dbar"><button id="cprev" data-a="cprev" ${i?'':'aria-disabled="true"'}>Back</button><span class="dn">${i+1} of ${n}</span><button class="pri" id="cnext" data-a="cnext" ${i<n-1?'':'aria-disabled="true"'}>Next</button><span class="dtime"><b id="ctime" role="timer">${mmss(cleft())}</b><button id="cplay" data-a="cplay">${C.end?'Pause':C.left===0?'Time is up':C.left!==null?'Continue':'Start timer'}</button></span><button id="cfull" data-a="cfull">${C.full?'Exit full screen':'Full screen'}</button></div>
+  ${nt&&!C.full?`<div class="mynotes"><button id="cnotes" data-a="cnotes" aria-expanded="${C.notes}">${C.notes?'Hide my notes':'Show my notes'}</button>${C.notes?`<h3>Say</h3><p>${nt.say}</p>${nt.ask.length?`<h3>Ask</h3><dl>${nt.ask.map(q=>`<dt>${q[0]}</dt><dd>Possible answer: ${q[1]}</dd>`).join('')}</dl>`:''}<h3>Do</h3><p>${nt.do}</p>`:''}</div>`:''}</section>`;
+}
+const notesDoc=d=>[['p',`Outcome: ${DAYS[d].goal}.`],['p',`${SLIDES[d].length} slides, 2 hours. Play the warm-up game before the clock starts.`],...SLIDES[d].flatMap((s,i)=>{const n=window.NOTES[d][i],at=SLIDES[d].slice(0,i).reduce((t,x)=>t+x.min,0);return [['h',`${i+1}. ${s.t}`],['p',`Minute ${at} to ${at+s.min} (${s.min} min). ${DAYS[d].blocks[s.b][0]}.`],['p','SAY: '+n.say],...n.ask.map(q=>['p',`ASK: ${q[0]}  Possible answer: ${q[1]}`]),['p','DO: '+n.do]]})];
+addEventListener('keydown',e=>{if(!/^#class-[123]$/.test(location.hash)||e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();goSlide(C.i[C.day]+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();goSlide(C.i[C.day]-1)}else if(k==='Escape'&&C.full&&!document.fullscreenElement){C.full=false;render()}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&C.full){C.full=false;render()}});
+
 // Warm-up games. A game in progress is kept only while the page is open.
 const gameIcon={wheel:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600L5.600 18.400"/>',match:'<path d="M3 5h8v14H3zM13 5h8v14h-8zM5.500 12l1.500 1.500 2-3M15.500 12l1.500 1.500 2-3"/>',myth:'<path d="M9 9a3 3 0 1 1 4 3q-1 .6-1 2M12 18h.01"/><circle cx="12" cy="12" r="9.500"/>',choose:'<path d="M12 21v-7M12 14L5 7M12 14l7-7M5 12V7h5M14 7h5v5"/>',scramble:'<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>'};
 const gameCards=l=>l.map(g=>`<a class="tool" href="#games-${g[0]}"><span class="tic" style="background:var(--${g[3]})">${I(gameIcon[g[0]])}</span><span><b>${g[1]}</b>${g[2]}<small>${g[5]?`Day ${g[5]} · `:'Any day · '}about ${g[4]} min</small></span></a>`).join('');
@@ -386,14 +415,14 @@ function activities(){return `<section class="band wall mh"><div><h1>Activities<
 
 // ---- Routing and events ----
 let last='';
-const VIEWS={course,games,planner,teachback,activities,live,review,tools,flashcards,glossary,questions,names:namesView,templates,progress,help};
+const VIEWS={course,games,class:classView,planner,teachback,activities,live,review,tools,flashcards,glossary,questions,names:namesView,templates,progress,help};
 function render(){
   if(!had&&answered.size===LISTS.length)had=earned();
-  const h=location.hash.slice(1)||'course',m=MODULES.find(x=>'module-'+x.id===h),v=m?'course':h.startsWith('games')?'games':Object.hasOwn(VIEWS,h)?h:'course',nav={games:'tools',live:'planner',review:'tools',activities:'tools',flashcards:'tools',glossary:'tools',questions:'tools',names:'tools',templates:'tools',help:''}[v]??v;
+  const h=location.hash.slice(1)||'course',m=MODULES.find(x=>'module-'+x.id===h),v=m?'course':h.startsWith('games')?'games':/^class(-[123])?$/.test(h)?'class':Object.hasOwn(VIEWS,h)?h:'course',nav={games:'tools',class:'tools',live:'planner',review:'tools',activities:'tools',flashcards:'tools',glossary:'tools',questions:'tools',names:'tools',templates:'tools',help:''}[v]??v;
   const f=document.activeElement?.id;
   main.innerHTML=m?moduleView(m):VIEWS[v]();
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  paint();paintLive();clearInterval(tick2);if(v==='live'&&R)tick2=setInterval(paintLive,500);
+  paint();paintLive();if(v!=='class'){stopClass();C.full=false;if(document.fullscreenElement)document.exitFullscreen()}document.documentElement.classList.toggle('presenting',C.full);clearInterval(tick2);if(v==='live'&&R)tick2=setInterval(paintLive,500);
   if(last&&last!==h){scrollTo(0,0);main.focus({preventScroll:true})}else if(f)document.getElementById(f)?.focus({preventScroll:true});
   last=h;
 }
@@ -409,6 +438,11 @@ const A={
   delplan:()=>gone('plans',curPlan,'Plan deleted.',id=>curPlan=id), delback:()=>gone('teachbacks',curBack,'Teach-back deleted.',id=>curBack=id),
   copyplan:()=>copy(planText(plan())),
   csv:()=>{const p=plan();let t=0;const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};download('session-plan.csv','Start,Block,Type,Minutes\n'+p.blocks.map(b=>{const l=[clock(p.start,t),b.title,KIND[kindOf(b.kind)],b.min].map(q).join(',');t+=b.min;return l}).join('\n'))},
+  cprev:()=>goSlide(C.i[C.day]-1), cnext:()=>goSlide(C.i[C.day]+1), cnotes:()=>{C.notes=!C.notes;render()},
+  cplay:()=>{if(C.end){C.left=cleft();C.end=0;clearInterval(ct)}else{const n=cleft()||SLIDES[C.day][C.i[C.day]].min*60;C.left=null;C.end=Date.now()+n*1000;clearInterval(ct);ct=setInterval(paintClass,250)}render()},
+  cfull:()=>{C.full=!C.full;render();if(C.full)document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen()},
+  handout:i=>download(`day-${+i+1}-handout.docx`,makeDocx(DAYS[i].name,HANDOUTS[i])), handcopy:i=>copy(docText({name:DAYS[i].name,blocks:HANDOUTS[i]})),
+  notesword:i=>download(`day-${+i+1}-my-speaking-notes.docx`,makeDocx(DAYS[i].name+': my speaking notes',notesDoc(+i))),
   gagain:k=>{deal(k);render();main.querySelector('.game button')?.focus()},
   gspin:()=>{const g=G.wheel;if(g.busy)return;if(!g.left.length)g.left=shuffle(WHEEL.map((_,i)=>i).filter(i=>i!==g.i));const i=g.left.pop(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;g.i=null;g.busy=true;render();const el=$('#wh');el.getBoundingClientRect();g.turn+=(still?0:1440)+((360-i*45-g.turn%360)%360+360)%360;el.style.transform=`rotate(${g.turn}deg)`;gt=setTimeout(()=>{g.i=i;g.busy=false;render();won()},still?50:2700)},
   gflip:i=>{const g=G.match;i=+i;const c=g.cards[i];if(g.up.length===2||g.up.includes(i)||c.p in g.won)return;g.up.push(i);
